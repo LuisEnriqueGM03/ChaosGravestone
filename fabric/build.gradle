@@ -18,3 +18,31 @@ loom {
         }
     }
 }
+
+// Ranuras de prueba de Trinkets/Curios: solo al probar con -Pcompat, nunca en el jar publicado.
+if (project.findProperty('compat')) {
+	sourceSets.main.resources.srcDir '../common/src/compat/resources'
+}
+
+repositories {
+	// Mods de accesorios y mochilas
+	maven {
+		url = 'https://api.modrinth.com/maven'
+		content { includeGroup('maven.modrinth') }
+	}
+}
+
+dependencies {
+	// Compatibilidad opcional: solo para compilar, el mod no los exige (ids de versión de Modrinth).
+	compileOnly("maven.modrinth:trinkets-updated:YH8OYfzQ") { transitive = false }
+	compileOnly("maven.modrinth:travelersbackpack:PagAM0A0") { transitive = false }
+	// Para probarlos en desarrollo: -Pcompat=trinkets,backpack
+	def compat = ((project.findProperty('compat') ?: '') as String).split(',') as List
+	if ('trinkets' in compat) {
+		runtimeOnly("maven.modrinth:trinkets-updated:YH8OYfzQ") { transitive = false }
+	}
+	if ('backpack' in compat) {
+		runtimeOnly("maven.modrinth:travelersbackpack:PagAM0A0") { transitive = false }
+		runtimeOnly("maven.modrinth:forge-config-api-port:rSd3GiG8") { transitive = false }
+	}
+}

@@ -18,6 +18,9 @@ import net.minecraft.world.level.Level;
  */
 public class EnderGraveCompassRecipe extends CustomRecipe {
 
+	/** Única instancia: StreamCodec.unit solo admite la misma con la que se creó (si no, falla al sincronizar recetas). */
+	public static final EnderGraveCompassRecipe INSTANCE = new EnderGraveCompassRecipe();
+
 	public EnderGraveCompassRecipe() {
 		super();
 	}
