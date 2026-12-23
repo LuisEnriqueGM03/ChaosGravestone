@@ -11,3 +11,38 @@ neoForge {
     }
     mods { "${mod_id}" { sourceSet sourceSets.main } }
 }
+
+// Ranuras de prueba de Trinkets/Curios: solo al probar con -Pcompat, nunca en el jar publicado.
+if (project.findProperty('compat')) {
+	sourceSets.main.resources.srcDir '../common/src/compat/resources'
+}
+
+repositories {
+	// Mods de accesorios y mochilas
+	maven {
+		url = 'https://api.modrinth.com/maven'
+		content { includeGroup('maven.modrinth') }
+	}
+}
+
+dependencies {
+	// Compatibilidad opcional: solo para compilar, el mod no los exige (ids de versión de Modrinth).
+	compileOnly("maven.modrinth:curios:afbhPndf") { transitive = false }
+	compileOnly("maven.modrinth:trinkets-updated:XkGsalta") { transitive = false }
+	compileOnly("maven.modrinth:travelersbackpack:IRQ31PvT") { transitive = false }
+	// Para probarlos en desarrollo: -Pcompat=curios,trinkets,backpack,sophisticated
+	def compat = ((project.findProperty('compat') ?: '') as String).split(',') as List
+	if ('curios' in compat) {
+		runtimeOnly("maven.modrinth:curios:afbhPndf") { transitive = false }
+	}
+	if ('trinkets' in compat) {
+		runtimeOnly("maven.modrinth:trinkets-updated:XkGsalta") { transitive = false }
+	}
+	if ('backpack' in compat) {
+		runtimeOnly("maven.modrinth:travelersbackpack:IRQ31PvT") { transitive = false }
+	}
+	if ('sophisticated' in compat) {
+		runtimeOnly("maven.modrinth:sophisticated-backpacks:JqsmnYth") { transitive = false }
+		runtimeOnly("maven.modrinth:sophisticated-core:12p16NkI") { transitive = false }
+	}
+}

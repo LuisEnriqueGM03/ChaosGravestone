@@ -36,7 +36,7 @@ def main():
     props = dict(line.split('=', 1) for line in (ROOT / 'gradle.properties').read_text().splitlines()
                  if '=' in line and not line.startswith('#'))
     mc, version = props['minecraft_version'], props['version']
-    assert mc == '26.1'
+    assert mc == '26.1.2'
     artifacts = []
     for loader in ('fabric', 'neoforge', 'forge'):
         path = ROOT / loader / 'build/libs' / f'chaosgravestone-{loader}-{mc}-{version}.jar'
@@ -55,7 +55,7 @@ def main():
             if loader == 'fabric':
                 metadata = json.loads(jar.read('fabric.mod.json'))
                 assert metadata['version'] == version
-                assert metadata['depends']['minecraft'] == '26.1'
+                assert metadata['depends']['minecraft'] == '~26.1.2'
                 assert metadata['authors'] == ['Goddark83']
             else:
                 metadata_path = 'META-INF/neoforge.mods.toml' if loader == 'neoforge' else 'META-INF/mods.toml'

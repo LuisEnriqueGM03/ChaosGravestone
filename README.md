@@ -1,6 +1,6 @@
 # Chaos Gravestone
 
-Mod de lápidas para **Minecraft 26.1**, para **Fabric**, **NeoForge** y **Forge**. Al morir queda una lápida protegida con todo tu inventario; al abrirla, cada objeto vuelve a su ranura.
+Mod de lápidas para **Minecraft 26.1.2**, para **Fabric**, **NeoForge** y **Forge**. Al morir queda una lápida protegida con todo tu inventario; al abrirla, cada objeto vuelve a su ranura.
 
 - Lápida solo para su dueño (configurable); si la rompe, todo cae al suelo.
 - 18 estilos que se eligen según bioma, profundidad y dimensión, con nombre, fecha, hora y causa de la muerte grabados.
@@ -9,7 +9,21 @@ Mod de lápidas para **Minecraft 26.1**, para **Fabric**, **NeoForge** y **Forge
 - Pestaña creativa "Lápidas" para decorar.
 - Español e inglés.
 
-Integración con Accessories, Trinkets/Curios, Travelers Backpack y Cosmetic Armor: pendiente.
+## Experiencia
+
+La lápida guarda el 100 % de la experiencia y la devuelve al abrirla; si se rompe, cae en orbes. Se ajusta con `storeExperience` y `experiencePercent` (0-100) en la configuración.
+
+## Mods de accesorios
+
+Todos son opcionales. Sus ranuras van a la lápida y cada objeto vuelve a la suya; se respetan las reglas de cada mod (objetos que se conservan al morir, maldición de desaparición).
+
+| Cargador | Mods compatibles |
+|---|---|
+| Fabric | Trinkets Updated, Traveler's Backpack |
+| NeoForge | Curios, Trinkets Updated, Traveler's Backpack, Sophisticated Backpacks (la mochila va entera, en su ranura de Curios o en el inventario) |
+| Forge | Ohmega |
+
+Los mods que usan las ranuras de Trinkets, Curios, Accessories u Ohmega funcionan sin nada más.
 
 Autor: **Goddark83**. Las ramas `fabric-26.1`, `neoforge-26.1` y `forge-26.1` seleccionan su cargador de forma predeterminada mediante `default_loader` en `gradle.properties`.
 
@@ -19,7 +33,7 @@ Basada en [MultiLoader-Template](https://github.com/jaredlll08/MultiLoader-Templ
 
 | Módulo | Contenido |
 |---|---|
-| `common` | Casi todo el mod (lápidas, brújulas, partículas, renderer, recursos). Se compila dentro de cada cargador para Minecraft 26.1. |
+| `common` | Casi todo el mod (lápidas, brújulas, partículas, renderer, recursos). Se compila dentro de cada cargador para Minecraft 26.1.2. |
 | `fabric` | Arranque, eventos y red con Fabric API. |
 | `neoforge` | Arranque, `RegisterEvent`, eventos y red con NeoForge. |
 | `forge` | Arranque, `RegisterEvent`, eventos y red con Forge. Usa ForgeGradle 7 y comparte el código y los recursos de `common`. |
@@ -53,18 +67,16 @@ java tools/TextureGen.java
 
 ## Configuración
 
-`config/chaosgravestone.json`: protección, desbloqueo por tiempo, coordenadas al morir y estilo (`"auto"` o un id fijo).
+`config/chaosgravestone.json`: protección, desbloqueo por tiempo, experiencia, coordenadas al morir y estilo (`"auto"` o un id fijo).
 
 ## Licencia
 
 MIT
 
-## Minecraft 26.1
+## Minecraft 26.1.2
 
-Fabric API 0.145.1+26.1, NeoForge 26.1.0.19-beta y Forge 62.0.9. Instalar el JAR del cargador elegido en cliente y servidor. No mezclar JAR de distintos cargadores.
+Fabric API 0.155.5+26.1.2, NeoForge 26.1.2.130 y Forge 64.1.8. Instalar el JAR del cargador elegido en cliente y servidor. No mezclar JAR de distintos cargadores.
 
 Las brújulas pendientes se guardan con el mundo para sobrevivir a reinicios. El teletransporte se cancela cuando no hay un lugar seguro y verifica la identidad de la tumba. Si falla la colocación de la lápida, se sueltan los objetos para conservarlos. La protección de rotura se aplica también en creativo.
 
 Las autopruebas visuales crean una partida `selftest` en la carpeta de ejecución del cargador y guardan capturas en `screenshots/`. Solo actúan cuando se ejecutan las tareas de desarrollo indicadas.
-
-NeoForge 26.1 está disponible como beta. El archivo para ese cargador se publica con la misma etiqueta en CurseForge.
