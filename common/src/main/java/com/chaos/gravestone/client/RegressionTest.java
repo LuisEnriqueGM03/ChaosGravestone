@@ -68,6 +68,18 @@ public final class RegressionTest {
 		ServerLevel level = p.serverLevel();
 		BlockPos spot = p.blockPosition().above(40);
 
+		clear(level, spot);
+
+		// Otro mod cancela la muerte. Va primero: tras una muerte, Minecraft ignora el daño hasta que el cliente recarga.
+		prepare(p, spot);
+		p.getInventory().setItem(0, new ItemStack(Items.GOLDEN_SWORD));
+		cancelNextDeath = true;
+		p.invulnerableTime = 0;
+		p.hurt(p.damageSources().genericKill(), Float.MAX_VALUE);
+		cancelNextDeath = false;
+		check("muerte cancelada: vivo, con su inventario y sin lápida",
+				p.isAlive() && p.getHealth() == 1.0F && p.getInventory().getItem(0).is(Items.GOLDEN_SWORD) && find(level, spot) == null);
+
 		// Una ranura ocupada no descoloca el resto.
 		prepare(p, spot);
 		for (int i = 0; i < STACKS.length; i++) {
@@ -122,16 +134,6 @@ public final class RegressionTest {
 			grave.restoreTo(p);
 			level.removeBlock(grave.getBlockPos(), false);
 		}
-
-		// Otro mod cancela la muerte.
-		prepare(p, spot);
-		p.getInventory().setItem(0, new ItemStack(Items.GOLDEN_SWORD));
-		cancelNextDeath = true;
-		p.invulnerableTime = 0;
-		p.hurt(p.damageSources().genericKill(), Float.MAX_VALUE);
-		cancelNextDeath = false;
-		check("muerte cancelada: vivo, con su inventario y sin lápida",
-				p.isAlive() && p.getInventory().getItem(0).is(Items.GOLDEN_SWORD) && find(level, spot) == null);
 
 		boolean immune = true;
 		for (GravestoneVariant v : GravestoneVariant.values()) {
