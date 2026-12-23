@@ -1,5 +1,11 @@
 package com.chaos.gravestone;
 
+import com.chaos.gravestone.compat.CuriosProvider;
+import com.chaos.gravestone.compat.AccessoriesProvider;
+import com.chaos.gravestone.compat.TravelersBackpackProvider;
+import com.chaos.gravestone.compat.CosmeticArmorProvider;
+import com.chaos.gravestone.storage.ProviderRegistry;
+import net.neoforged.fml.ModList;
 import com.chaos.gravestone.client.ChaosGravestoneClient;
 import com.chaos.gravestone.client.ChaosGravestoneNeoForgeClient;
 import com.chaos.gravestone.network.TotemSkullPayload;
@@ -23,6 +29,19 @@ public class ChaosGravestoneNeoForge {
 
 	public ChaosGravestoneNeoForge(IEventBus modBus, Dist dist) {
 		ChaosGravestone.init();
+		// Mods de ranuras (opcionales): cada clase solo se carga si su mod está.
+		if (ModList.get().isLoaded("curios")) {
+			ProviderRegistry.register(new CuriosProvider());
+		}
+		if (ModList.get().isLoaded("accessories")) {
+			ProviderRegistry.register(new AccessoriesProvider());
+		}
+		if (ModList.get().isLoaded("travelersbackpack")) {
+			ProviderRegistry.register(new TravelersBackpackProvider());
+		}
+		if (ModList.get().isLoaded("cosmeticarmorreworked")) {
+			ProviderRegistry.register(new CosmeticArmorProvider());
+		}
 
 		modBus.addListener(ChaosGravestoneNeoForge::register);
 		modBus.addListener(ChaosGravestoneNeoForge::registerPayloads);

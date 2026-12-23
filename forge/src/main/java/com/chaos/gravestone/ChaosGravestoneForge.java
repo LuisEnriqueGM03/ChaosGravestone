@@ -1,5 +1,9 @@
 package com.chaos.gravestone;
 
+import com.chaos.gravestone.compat.OhmegaProvider;
+import com.chaos.gravestone.compat.CosmeticArmorProvider;
+import com.chaos.gravestone.storage.ProviderRegistry;
+import net.minecraftforge.fml.ModList;
 import com.chaos.gravestone.client.ChaosGravestoneForgeClient;
 
 import net.minecraft.core.registries.Registries;
@@ -23,6 +27,13 @@ public class ChaosGravestoneForge {
 	public ChaosGravestoneForge(FMLJavaModLoadingContext context) {
 		IEventBus modBus = context.getModEventBus();
 		ChaosGravestone.init();
+		// Mods de ranuras (opcionales): cada clase solo se carga si su mod está.
+		if (ModList.get().isLoaded("ohmega")) {
+			ProviderRegistry.register(new OhmegaProvider());
+		}
+		if (ModList.get().isLoaded("cosmeticarmorreworked")) {
+			ProviderRegistry.register(new CosmeticArmorProvider());
+		}
 		ForgeNetwork.register();
 
 		modBus.addListener(EventPriority.NORMAL, false, RegisterEvent.class, ChaosGravestoneForge::register);
