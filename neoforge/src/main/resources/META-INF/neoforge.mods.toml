@@ -7,7 +7,8 @@ modId = "${mod_id}"
 version = "${version}"
 displayName = "${mod_name}"
 authors = "${mod_author}"
-description = '''Al morir queda una lápida protegida con todo tu inventario; al abrirla cada objeto vuelve a su ranura. Incluye brújula de calavera que guía hasta la tumba y versión de ender que teletransporta.'''
+logoFile = "chaosgravestone.png"
+description = "Protected gravestones with inventory restoration and grave compasses."
 
 [[mixins]]
 config = "${mod_id}.mixins.json"
