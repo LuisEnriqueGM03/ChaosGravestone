@@ -2,6 +2,7 @@ package com.chaos.gravestone;
 
 import com.chaos.gravestone.client.ChaosGravestoneForgeClient;
 
+import net.minecraftforge.event.entity.living.LivingDeathEvent;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraftforge.api.distmarker.Dist;
@@ -26,6 +27,13 @@ public class ChaosGravestoneForge {
 
 		modBus.addListener(EventPriority.NORMAL, false, RegisterEvent.class, ChaosGravestoneForge::register);
 
+		// La lápida se crea aquí, después de que cualquier otro mod haya podido cancelar la muerte.
+		GravestoneManager.loaderHandlesDeath = true;
+		MinecraftForge.EVENT_BUS.addListener(EventPriority.LOWEST, false, LivingDeathEvent.class, event -> {
+			if (event.getEntity() instanceof ServerPlayer player) {
+				GravestoneManager.onPlayerDeath(player);
+			}
+		});
 		MinecraftForge.EVENT_BUS.addListener(EventPriority.NORMAL, false, PlayerEvent.PlayerRespawnEvent.class, event -> {
 			if (event.getEntity() instanceof ServerPlayer player) {
 				GravestoneCompass.onRespawn(player);
