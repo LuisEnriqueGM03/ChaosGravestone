@@ -18,7 +18,7 @@ RECORD = ROOT / 'release-records-26.1.json'
 
 
 def request(path, data=None, content_type=None):
-    headers = {'X-Api-Token': TOKEN, 'User-Agent': 'ChaosGravestone/1.1.0'}
+    headers = {'X-Api-Token': TOKEN, 'User-Agent': 'ChaosGravestone/1.3.0'}
     if content_type:
         headers['Content-Type'] = content_type
     req = urllib.request.Request(API + path, data=data, headers=headers)
@@ -83,7 +83,7 @@ def main():
             'changelogType': 'markdown',
             'changelog': (ROOT / 'tools/changelog.md').read_text(encoding='utf-8'),
             'gameVersions': [tag(mc), tag(label), tag('Java 25'), tag('Client'), tag('Server')],
-            'releaseType': 'beta' if loader == 'neoforge' else 'release',
+            'releaseType': 'release',
         }
         if loader == 'fabric':
             metadata['relations'] = {'projects': [{'slug': 'fabric-api', 'type': 'requiredDependency'}]}
