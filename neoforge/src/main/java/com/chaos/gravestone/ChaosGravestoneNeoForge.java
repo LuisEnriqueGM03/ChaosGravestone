@@ -4,6 +4,8 @@ import com.chaos.gravestone.client.ChaosGravestoneClient;
 import com.chaos.gravestone.client.ChaosGravestoneNeoForgeClient;
 import com.chaos.gravestone.network.TotemSkullPayload;
 
+import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
+import net.neoforged.bus.api.EventPriority;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.server.level.ServerPlayer;
 import net.neoforged.api.distmarker.Dist;
@@ -25,6 +27,13 @@ public class ChaosGravestoneNeoForge {
 		modBus.addListener(RegisterEvent.class, ChaosGravestoneNeoForge::register);
 		modBus.addListener(RegisterPayloadHandlersEvent.class, ChaosGravestoneNeoForge::registerPayloads);
 
+		// La lápida se crea aquí, después de que cualquier otro mod haya podido cancelar la muerte.
+		GravestoneManager.loaderHandlesDeath = true;
+		NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST, false, LivingDeathEvent.class, event -> {
+			if (event.getEntity() instanceof ServerPlayer player) {
+				GravestoneManager.onPlayerDeath(player);
+			}
+		});
 		NeoForge.EVENT_BUS.addListener((PlayerEvent.PlayerRespawnEvent event) -> {
 			if (event.getEntity() instanceof ServerPlayer player) {
 				GravestoneCompass.onRespawn(player);
