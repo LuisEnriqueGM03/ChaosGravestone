@@ -75,7 +75,14 @@ public final class SelfTest {
 	public static Consumer<CreativeModeInventoryScreen> tabSelector;
 
 	/** Al final de cada tick del cliente (evento de cada cargador). */
+	private static boolean openingWorld;
+
 	public static void tick(Minecraft mc) {
+		// Forge: con --quickPlaySingleplayer el mundo se abre antes de que arranque su bus y se pierden eventos.
+		if (!openingWorld && mc.screen instanceof net.minecraft.client.gui.screens.TitleScreen) {
+			openingWorld = true;
+			mc.createWorldOpenFlows().openWorld("selftest", () -> {});
+		}
 		if (mc.player == null || mc.level == null || mc.getSingleplayerServer() == null) {
 			return;
 		}
@@ -301,7 +308,7 @@ public final class SelfTest {
 				new StoredEntry("vanilla", "slot#0", new ItemStack(Items.DIAMOND_SWORD)),
 				new StoredEntry("vanilla", "slot#1", new ItemStack(Items.TORCH, 32)),
 				new StoredEntry("vanilla", "slot#39", new ItemStack(Items.IRON_HELMET))),
-				Component.translatable("death.attack.mob", player.getDisplayName(), Component.literal("Zombie")));
+				Component.translatable("death.attack.mob", player.getDisplayName(), Component.literal("Zombie")), 0);
 		return grave.getGraveId();
 	}
 

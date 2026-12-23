@@ -24,13 +24,12 @@ minecraft {
 	runs {
 		configureEach {
 			workingDir = layout.projectDirectory.dir("run-${mod.minecraft_version}")
-			args '--mixin.config', "${mod.mod_id}.mixins.json"
+			args '--mixin.config', "${mod.mod_id}.mixins.json", '--mixin.config', "${mod.mod_id}.forge.mixins.json"
 		}
 		register('client') {
 			// Autoprueba visual: ./gradlew -p forge runClient -Pselftest (necesita forge/run/saves/selftest).
 			if (project.hasProperty('selftest')) {
 				systemProperty 'chaosgravestone.selftest', 'true'
-				args '--quickPlaySingleplayer', 'selftest'
 			}
 		}
 		register('server') {
@@ -78,6 +77,40 @@ jar {
 	}
 	manifest {
 		// Forge carga los mixins declarados aquí.
-		attributes('MixinConfigs': "${mod.mod_id}.mixins.json")
+		attributes('MixinConfigs': "${mod.mod_id}.mixins.json,${mod.mod_id}.forge.mixins.json")
+	}
+}
+
+// Ranuras de prueba de Trinkets/Curios: solo al probar con -Pcompat, nunca en el jar publicado.
+if (project.findProperty('compat')) {
+	sourceSets.main.resources.srcDir '../common/src/compat/resources'
+}
+
+repositories {
+	// Mods de accesorios y mochilas
+	maven {
+		url = 'https://api.modrinth.com/maven'
+		content { includeGroup('maven.modrinth') }
+	}
+	// Cosmetic Armor Reworked: solo publica en las releases de GitHub
+	ivy {
+		url = 'https://github.com/zlainsama/CosmeticArmorReworked/releases/download/'
+		patternLayout { artifact '[revision]/[module]-[revision].[ext]' }
+		metadataSources { artifact() }
+		content { includeGroup('zlainsama') }
+	}
+}
+
+dependencies {
+	// Compatibilidad opcional: solo para compilar, el mod no los exige (ids de versión de Modrinth).
+	compileOnly("maven.modrinth:ohmega:OKwP7SWK") { transitive = false }
+	compileOnly("zlainsama:cosmeticarmorreworked:1.21.4-v1") { transitive = false }
+	// Para probarlos en desarrollo: -Pcompat=ohmega,cosmetic
+	def compat = ((project.findProperty('compat') ?: '') as String).split(',') as List
+	if ('ohmega' in compat) {
+		runtimeOnly("maven.modrinth:ohmega:OKwP7SWK") { transitive = false }
+	}
+	if ('cosmetic' in compat) {
+		runtimeOnly("zlainsama:cosmeticarmorreworked:1.21.4-v1") { transitive = false }
 	}
 }
