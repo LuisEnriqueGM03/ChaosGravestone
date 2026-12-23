@@ -16,6 +16,18 @@ pluginManagement {
 rootProject.name = 'chaosgravestone'
 
 // common: código compartido (solo Minecraft vanilla). fabric / neoforge: arranque y eventos de cada cargador.
+// Se compila el cargador de la rama (default_loader) o el que se pida con -Ploader=fabric|neoforge|forge|all.
+// Forge es un build aparte: con forge, "./gradlew build" lo delega en él (igual que ./gradlew -p forge build).
 include('common')
-include('fabric')
-include('neoforge')
+def selectedLoader = providers.gradleProperty('loader')
+		.orElse(providers.gradleProperty('default_loader').orElse('fabric')).get()
+if (selectedLoader == 'all') {
+	include('fabric', 'neoforge')
+	includeBuild('forge')
+} else if (selectedLoader in ['fabric', 'neoforge']) {
+	include(selectedLoader)
+} else if (selectedLoader == 'forge') {
+	includeBuild('forge')
+} else {
+	throw new GradleException('loader debe ser fabric, neoforge, forge o all')
+}

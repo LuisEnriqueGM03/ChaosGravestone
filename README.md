@@ -31,7 +31,8 @@ Forge va en un build separado para que actualizar Fabric/NeoForge (o Forge) nunc
 Necesita JDK 25 para ejecutar Gradle (lo exige Fabric Loom) y JDK 21 instalado (el mod se compila para Java 21).
 
 ```bash
-./gradlew build                      # fabric/build/libs y neoforge/build/libs
+./gradlew build                      # el cargador de la rama (default_loader)
+./gradlew -Ploader=all build         # los tres: fabric, neoforge y forge/build/libs
 ./gradlew :fabric:runClient          # cliente de desarrollo Fabric (run/)
 ./gradlew :neoforge:runClient        # cliente de desarrollo NeoForge (neoforge/run/)
 ./gradlew :fabric:runSelftest        # autoprueba visual (capturas en run/screenshots)

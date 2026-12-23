@@ -2,3 +2,12 @@ plugins {
 	id 'net.fabricmc.fabric-loom-remap' version "${loom_version}" apply false
 	id 'net.neoforged.moddev' version "${moddev_version}" apply false
 }
+
+// Forge es un build aparte: "build" y "clean" de la raíz también lo incluyen si es el cargador elegido.
+gradle.includedBuilds.findAll { it.name == 'forge' }.each { forgeBuild ->
+	['build', 'clean'].each { name ->
+		tasks.register(name) {
+			dependsOn forgeBuild.task(":${name}")
+		}
+	}
+}
