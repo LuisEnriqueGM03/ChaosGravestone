@@ -18,7 +18,7 @@ RECORD = ROOT / 'release-records-26.3.json'
 
 
 def request(path, data=None, content_type=None):
-    headers = {'X-Api-Token': TOKEN, 'User-Agent': 'ChaosGravestone/1.1.0'}
+    headers = {'X-Api-Token': TOKEN, 'User-Agent': 'ChaosGravestone/1.3.0'}
     if content_type:
         headers['Content-Type'] = content_type
     req = urllib.request.Request(API + path, data=data, headers=headers)

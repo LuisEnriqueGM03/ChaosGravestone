@@ -1,4 +1,4 @@
-# Validación de Chaos Gravestone 1.1.0 para Minecraft 26.3
+# Validación de Chaos Gravestone 1.3.0 para Minecraft 26.3
 
 Autor: **Goddark83**. Java **25**.
 
