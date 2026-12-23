@@ -3,11 +3,10 @@
   "id": "chaosgravestone",
   "version": "${version}",
   "name": "Chaos Gravestone",
-  "description": "Al morir queda una lÃ¡pida protegida con todo tu inventario; al abrirla cada objeto vuelve a su ranura. Incluye brÃºjula de calavera que guÃ­a hasta la tumba y versiÃ³n de ender que teletransporta.",
-  "authors": [
-    "${mod_author}"
-  ],
+  "description": "Protected gravestones with inventory restoration and grave compasses.",
+  "authors": ["${mod_author}"],
   "license": "MIT",
+  "icon": "chaosgravestone.png",
   "environment": "*",
   "entrypoints": {
     "main": [
