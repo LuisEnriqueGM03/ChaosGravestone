@@ -26,3 +26,50 @@ mixin {
 }
 dependencies { annotationProcessor 'org.spongepowered:mixin:0.8.5:processor' }
 jar { manifest { attributes('MixinConfigs': "${mod_id}.mixins.json") } }
+
+// Ranuras de prueba de Trinkets/Curios: solo al probar con -Pcompat, nunca en el jar publicado.
+if (project.findProperty('compat')) {
+	sourceSets.main.resources.srcDir '../common/src/compat/resources'
+}
+
+repositories {
+	// Mods de accesorios y mochilas
+	maven {
+		url = 'https://api.modrinth.com/maven'
+		content { includeGroup('maven.modrinth') }
+	}
+	// Cosmetic Armor Reworked: solo publica en las releases de GitHub
+	ivy {
+		url = 'https://github.com/zlainsama/CosmeticArmorReworked/releases/download/'
+		patternLayout { artifact '[revision]/[module]-[revision].[ext]' }
+		metadataSources { artifact() }
+		content { includeGroup('zlainsama') }
+	}
+}
+
+dependencies {
+	// Compatibilidad opcional: solo para compilar, el mod no los exige (ids de versión de Modrinth).
+	modCompileOnly("maven.modrinth:curios:IPQlZkz1") { transitive = false }
+	modCompileOnly("maven.modrinth:accessories:ALKwAjwA") { transitive = false }
+	modCompileOnly("maven.modrinth:travelersbackpack:GqbjKYf6") { transitive = false }
+	modCompileOnly("zlainsama:cosmeticarmorreworked:1.20.1-v1a") { transitive = false }
+	// Para probarlos en desarrollo: -Pcompat=curios,accessories,backpack,cosmetic,sophisticated
+	def compat = ((project.findProperty('compat') ?: '') as String).split(',') as List
+	if ('curios' in compat) {
+		modRuntimeOnly("maven.modrinth:curios:IPQlZkz1") { transitive = false }
+	}
+	if ('accessories' in compat) {
+		modRuntimeOnly("maven.modrinth:accessories:ALKwAjwA") { transitive = false }
+		modRuntimeOnly("maven.modrinth:cloth-config:XDxq18VI") { transitive = false }
+	}
+	if ('backpack' in compat) {
+		modRuntimeOnly("maven.modrinth:travelersbackpack:GqbjKYf6") { transitive = false }
+	}
+	if ('cosmetic' in compat) {
+		modRuntimeOnly("zlainsama:cosmeticarmorreworked:1.20.1-v1a") { transitive = false }
+	}
+	if ('sophisticated' in compat) {
+		modRuntimeOnly("maven.modrinth:sophisticated-backpacks:WVSWWqHW") { transitive = false }
+		modRuntimeOnly("maven.modrinth:sophisticated-core:IW9FvZxV") { transitive = false }
+	}
+}

@@ -1,5 +1,6 @@
 package com.chaos.gravestone.client;
 
+import net.minecraftforge.fml.ModList;
 import com.chaos.gravestone.ModBlocks;
 import com.chaos.gravestone.ModParticles;
 
@@ -29,6 +30,9 @@ public final class ChaosGravestoneForgeClient {
 		});
 
 		if (SelfTest.enabled()) {
+			if (ModList.get().isLoaded("ohmega")) {
+				SelfTestCompat.bindOhmega();
+			}
 			MinecraftForge.EVENT_BUS.addListener(EventPriority.NORMAL, false, TickEvent.ClientTickEvent.class, event -> {
                 if (event.phase == TickEvent.Phase.END) SelfTest.tick(Minecraft.getInstance());
             });

@@ -32,3 +32,61 @@ loom {
 		}
 	}
 }
+
+// Ranuras de prueba de Trinkets/Curios: solo al probar con -Pcompat, nunca en el jar publicado.
+if (project.findProperty('compat')) {
+	sourceSets.main.resources.srcDir '../common/src/compat/resources'
+}
+
+repositories {
+	// Mods de accesorios y mochilas
+	maven {
+		url = 'https://maven.wispforest.io/releases'
+		content { includeGroupAndSubgroups('io.wispforest') }
+	}
+	maven {
+		url = 'https://maven.jamieswhiteshirt.com/libs-release'
+		content { includeGroup('com.jamieswhiteshirt') }
+	}
+	maven {
+		url = 'https://api.modrinth.com/maven'
+		content { includeGroup('maven.modrinth') }
+	}
+	maven {
+		url = 'https://maven.ladysnake.org/releases'
+		content { includeGroupAndSubgroups('org.ladysnake'); includeGroupAndSubgroups('dev.onyxstudios') }
+	}
+}
+
+dependencies {
+	// Compatibilidad opcional: solo para compilar, el mod no los exige (ids de versión de Modrinth).
+	modCompileOnly("maven.modrinth:trinkets:AHxQGtuC") { transitive = false }
+	modCompileOnly("dev.onyxstudios.cardinal-components-api:cardinal-components-base:5.2.3") { transitive = false }
+	modCompileOnly("dev.onyxstudios.cardinal-components-api:cardinal-components-entity:5.2.3") { transitive = false }
+	modCompileOnly("maven.modrinth:accessories:mee7rWXz") { transitive = false }
+	modCompileOnly("maven.modrinth:travelersbackpack:3asBYxI1") { transitive = false }
+	// Para probarlos en desarrollo: -Pcompat=trinkets,accessories,backpack
+	def compat = ((project.findProperty('compat') ?: '') as String).split(',') as List
+	if ('trinkets' in compat) {
+		modLocalRuntime("maven.modrinth:trinkets:AHxQGtuC") { transitive = false }
+		modLocalRuntime("dev.onyxstudios.cardinal-components-api:cardinal-components-base:5.2.3") { transitive = false }
+		modLocalRuntime("dev.onyxstudios.cardinal-components-api:cardinal-components-entity:5.2.3") { transitive = false }
+	}
+	if ('accessories' in compat) {
+		// Bibliotecas que el jar lleva dentro y Loom no extrae.
+		runtimeOnly("io.wispforest:endec:0.1.8") { transitive = false }
+		runtimeOnly("io.wispforest.endec:gson:0.1.5") { transitive = false }
+		runtimeOnly("io.wispforest.endec:netty:0.1.4") { transitive = false }
+		runtimeOnly("blue.endless:jankson:1.2.2") { transitive = false }
+		modLocalRuntime("maven.modrinth:accessories:mee7rWXz") { transitive = false }
+		modLocalRuntime("maven.modrinth:cloth-config:skiAGc3N") { transitive = false }
+		modLocalRuntime("maven.modrinth:owo-lib:zyOBB7J4") { transitive = false }
+	}
+	if ('backpack' in compat) {
+		modLocalRuntime("com.jamieswhiteshirt:reach-entity-attributes:2.4.0") { transitive = false }
+		modLocalRuntime("maven.modrinth:travelersbackpack:3asBYxI1") { transitive = false }
+		modLocalRuntime("dev.onyxstudios.cardinal-components-api:cardinal-components-base:5.2.3") { transitive = false }
+		modLocalRuntime("dev.onyxstudios.cardinal-components-api:cardinal-components-entity:5.2.3") { transitive = false }
+		modLocalRuntime("maven.modrinth:cloth-config:skiAGc3N") { transitive = false }
+	}
+}

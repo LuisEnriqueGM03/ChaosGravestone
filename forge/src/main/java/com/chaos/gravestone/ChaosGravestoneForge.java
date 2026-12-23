@@ -1,5 +1,12 @@
 package com.chaos.gravestone;
 
+import com.chaos.gravestone.compat.CuriosProvider;
+import com.chaos.gravestone.compat.AccessoriesProvider;
+import com.chaos.gravestone.compat.OhmegaProvider;
+import com.chaos.gravestone.compat.TravelersBackpackProvider;
+import com.chaos.gravestone.compat.CosmeticArmorProvider;
+import com.chaos.gravestone.storage.ProviderRegistry;
+import net.minecraftforge.fml.ModList;
 import com.chaos.gravestone.client.ChaosGravestoneForgeClient;
 
 import net.minecraftforge.event.entity.living.LivingDeathEvent;
@@ -23,6 +30,22 @@ public class ChaosGravestoneForge {
 	public ChaosGravestoneForge() {
 		IEventBus modBus = FMLJavaModLoadingContext.get().getModEventBus();
 		ChaosGravestone.init();
+		// Mods de ranuras (opcionales): cada clase solo se carga si su mod está.
+		if (ModList.get().isLoaded("curios")) {
+			ProviderRegistry.register(new CuriosProvider());
+		}
+		if (ModList.get().isLoaded("accessories")) {
+			ProviderRegistry.register(new AccessoriesProvider());
+		}
+		if (ModList.get().isLoaded("ohmega")) {
+			ProviderRegistry.register(new OhmegaProvider());
+		}
+		if (ModList.get().isLoaded("travelersbackpack")) {
+			ProviderRegistry.register(new TravelersBackpackProvider());
+		}
+		if (ModList.get().isLoaded("cosmeticarmorreworked")) {
+			ProviderRegistry.register(new CosmeticArmorProvider());
+		}
 		ForgeNetwork.register();
 
 		modBus.addListener(EventPriority.NORMAL, false, RegisterEvent.class, ChaosGravestoneForge::register);

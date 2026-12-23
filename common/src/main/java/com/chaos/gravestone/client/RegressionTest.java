@@ -2,7 +2,9 @@ package com.chaos.gravestone.client;
 
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 
 import org.jetbrains.annotations.Nullable;
 
@@ -18,9 +20,13 @@ import com.chaos.gravestone.storage.SlotProvider;
 import com.chaos.gravestone.storage.StoredEntry;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.tags.BlockTags;
+import net.minecraft.world.entity.ExperienceOrb;
 import net.minecraft.world.entity.boss.wither.WitherBoss;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.Item;
@@ -42,6 +48,9 @@ public final class RegressionTest {
 
 	private static final Item[] STACKS = {Items.DIAMOND, Items.EMERALD, Items.BREAD, Items.TORCH, Items.STONE,
 			Items.STICK, Items.COAL, Items.STRING, Items.ARROW, Items.BONE};
+
+	/** Un accesorio válido para Ohmega; lo registra la clase de cliente de Forge. */
+	public static Item ohmegaItem = Items.DIAMOND;
 
 	private static boolean brokenProvider;
 	private static int passed;
@@ -81,6 +90,9 @@ public final class RegressionTest {
 		cancelNextDeath = false;
 		check("muerte cancelada: vivo, con su inventario y sin lápida",
 				p.isAlive() && p.getHealth() == 1.0F && p.getInventory().getItem(0).is(Items.GOLDEN_SWORD) && find(level, spot) == null);
+
+		// La siguiente muerte es la única con el flujo completo (hurt): ahí es donde sueltan sus objetos los mods.
+		compatTest(p, spot);
 
 		// Una ranura ocupada no descoloca el resto.
 		prepare(p, spot);
@@ -137,6 +149,30 @@ public final class RegressionTest {
 			level.removeBlock(grave.getBlockPos(), false);
 		}
 
+		// La XP va a la lápida (aunque no haya objetos), vuelve al abrirla y cae en orbes si se rompe.
+		AABB area = new AABB(spot).inflate(8);
+		for (boolean broken : new boolean[] {false, true}) {
+			prepare(p, spot);
+			level.getEntitiesOfClass(ExperienceOrb.class, area).forEach(ExperienceOrb::discard);
+			p.setExperienceLevels(20);
+			grave = die(p, spot);
+			check("XP: 550 puntos en la lápida [" + (grave == null ? -1 : grave.getStoredXp()) + "]",
+					grave != null && grave.getStoredXp() == 550);
+			check("XP: sin orbes y jugador a cero", p.experienceLevel == 0
+					&& level.getEntitiesOfClass(ExperienceOrb.class, area).isEmpty());
+			if (grave == null) {
+				continue;
+			}
+			if (!broken) {
+				grave.restoreTo(p);
+				check("XP: vuelve entera al abrirla", Math.abs(p.experienceLevel + p.experienceProgress - 20) < 0.05F);
+			}
+			level.removeBlock(grave.getBlockPos(), false);
+			check("XP: orbes solo si se rompe llena",
+					level.getEntitiesOfClass(ExperienceOrb.class, area).isEmpty() != broken);
+		}
+		level.getEntitiesOfClass(ExperienceOrb.class, area).forEach(ExperienceOrb::discard);
+
 		boolean immune = true;
 		for (GravestoneVariant v : GravestoneVariant.values()) {
 			BlockState state = ModBlocks.get(v).defaultBlockState();
@@ -167,11 +203,99 @@ public final class RegressionTest {
 		}
 	}
 
+	/** Ranuras con las que se prueba cada mod instalado (las de Trinkets y Curios salen de src/compat/resources). */
+	private static final Map<String, List<String>> COMPAT_SLOTS = Map.of(
+			"trinkets", List.of("hand/ring#0", "hand/ring#cosmetic#0"),
+			"curios", List.of("ring#0", "ring#cosmetic#0"),
+			"accessories", List.of("ring#0", "ring#cosmetic#0"),
+			"travelersbackpack", List.of("slot#0"),
+			"cosmeticarmor", List.of("slot#3"),
+			"ohmega", List.of("slot#0"));
+
+	/** Equipa cada mod de accesorios, muere una vez de verdad y comprueba que nada se pierde ni se duplica. */
+	private static void compatTest(ServerPlayer p, BlockPos spot) {
+		ServerLevel level = p.serverLevel();
+		prepare(p, spot);
+		List<StoredEntry> equipped = new ArrayList<>();
+		for (SlotProvider provider : ProviderRegistry.all()) {
+			if (provider.id().equals("vanilla") || provider.id().equals("regression")) {
+				continue;
+			}
+			// Vacía lo que hubiera de una prueba anterior.
+			provider.capture(p, new ArrayList<>());
+			for (String slot : COMPAT_SLOTS.getOrDefault(provider.id(), List.of("slot#0"))) {
+				StoredEntry entry = new StoredEntry(provider.id(), slot, compatItem(provider.id()));
+				boolean ok = provider.restore(p, entry);
+				if (ok) {
+					equipped.add(entry);
+				}
+				// No todas las ranuras tienen hueco cosmético.
+				if (ok || !slot.contains("cosmetic#")) {
+					check("compat " + provider.id() + ": se equipa en " + slot, ok);
+				}
+			}
+		}
+		if (equipped.isEmpty()) {
+			return;
+		}
+		clearItems(level, spot);
+		p.invulnerableTime = 0;
+		p.hurt(p.damageSources().genericKill(), Float.MAX_VALUE);
+		GravestoneBlockEntity grave = find(level, spot);
+		check("compat: la lápida guarda los " + equipped.size() + " [" + (grave == null ? -1 : grave.getItemCount()) + "]",
+				grave != null && grave.getItemCount() == equipped.size());
+		check("compat: nada suelto", clearItems(level, spot) == 0);
+		check("compat: ranuras vacías tras morir", captureCompat(p).isEmpty());
+		if (grave == null) {
+			return;
+		}
+		p.setHealth(p.getMaxHealth());
+		grave.restoreTo(p);
+		level.removeBlock(grave.getBlockPos(), false);
+		List<StoredEntry> back = captureCompat(p);
+		for (StoredEntry entry : equipped) {
+			check("compat " + entry.providerId() + ": vuelve a " + entry.slotKey(), back.stream()
+					.filter(e -> e.providerId().equals(entry.providerId()) && e.slotKey().equals(entry.slotKey())
+							&& e.stack().is(entry.stack().getItem()) && e.stack().getCount() == 1
+							&& e.stack().getHoverName().getString().equals("prueba")).count() == 1);
+		}
+		check("compat: sin duplicados [" + back.size() + "]", back.size() == equipped.size());
+	}
+
+	private static List<StoredEntry> captureCompat(ServerPlayer p) {
+		List<StoredEntry> out = new ArrayList<>();
+		for (SlotProvider provider : ProviderRegistry.all()) {
+			if (!provider.id().equals("vanilla")) {
+				provider.capture(p, out);
+			}
+		}
+		return out;
+	}
+
+	private static ItemStack compatItem(String provider) {
+		ItemStack stack = new ItemStack(switch (provider) {
+			case "travelersbackpack" -> BuiltInRegistries.ITEM.get(new ResourceLocation("travelersbackpack", "standard"));
+			case "cosmeticarmor" -> Items.DIAMOND_HELMET;
+			case "ohmega" -> ohmegaItem;
+			default -> Items.DIAMOND;
+		});
+		stack.setHoverName(Component.literal("prueba"));
+		return stack;
+	}
+
+	private static int clearItems(ServerLevel level, BlockPos spot) {
+		List<ItemEntity> items = level.getEntitiesOfClass(ItemEntity.class, new AABB(spot).inflate(12));
+		items.forEach(ItemEntity::discard);
+		return items.size();
+	}
+
 	private static void prepare(ServerPlayer p, BlockPos spot) {
 		p.setGameMode(GameType.SURVIVAL);
 		p.setHealth(p.getMaxHealth());
 		GravestoneCompass.onRespawn(p);
 		p.getInventory().clearContent();
+		p.setExperienceLevels(0);
+		p.setExperiencePoints(0);
 		p.teleportTo(spot.getX() + 0.5, spot.getY(), spot.getZ() + 0.5);
 	}
 

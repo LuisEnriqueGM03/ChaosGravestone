@@ -44,6 +44,7 @@ public final class GravestoneGameTests {
         player.server.getPlayerList().placeNewPlayer(connection, player);
         BlockPos pos = helper.absolutePos(new BlockPos(3, 3, 3));
         player.setPos(pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5);
+        if (net.minecraftforge.fml.ModList.get().isLoaded("ohmega")) com.chaos.gravestone.client.SelfTestCompat.bindOhmega();
         boolean ok = RegressionTest.run(player);
         player.server.getPlayerList().remove(player);
         if (!ok) throw new IllegalStateException("Regression test failed, see [regression] in the log");
