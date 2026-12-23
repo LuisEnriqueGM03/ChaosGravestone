@@ -31,7 +31,7 @@ public final class ProviderRegistry {
 		List<StoredEntry> all = new ArrayList<>();
 		for (SlotProvider provider : PROVIDERS.values()) {
 			try {
-				all.addAll(provider.capture(player));
+				provider.capture(player, all);
 			} catch (Throwable t) {
 				ChaosGravestone.LOGGER.error("Fallo al capturar con el provider {}", provider.id(), t);
 			}
