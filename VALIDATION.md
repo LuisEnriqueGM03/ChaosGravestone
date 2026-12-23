@@ -14,10 +14,12 @@ Los tres JAR se compilan para Java 17. Fabric requiere Fabric API 0.92.12+1.20.1
 - Capturas de las variantes, partículas y animación de llegada, sin errores de carga de modelos.
 - GameTest en los servidores de Forge y NeoForge: la prueba obligatoria de inventario y persistencia pasó en ambos.
 - Inspección de los JAR: autor, versión, Java 17, metadata, refmaps de producción, receta y modelos de brújula.
+- Experiencia: la lápida guarda el 100 % por defecto y la devuelve una sola vez.
+- Mods de accesorios (`-Pcompat=...`): objetos equipados en las ranuras de cada mod, muerte, contenido de la lápida, devolución a la misma ranura y ausencia de duplicados o pérdidas.
 
 ## Alcance
 
-Las pruebas visuales usan un servidor integrado. Los GameTests usan un servidor de pruebas sin clientes. No se ha realizado una sesión multijugador con dos jugadores ni una prueba de inventarios de accesorios; esas integraciones siguen pendientes.
+Las pruebas visuales usan un servidor integrado. Los GameTests usan un servidor de pruebas sin clientes. No se ha realizado una sesión multijugador con dos jugadores. Las integraciones de accesorios se prueban con un solo jugador; Sophisticated Backpacks solo se carga junto al mod, sin una muerte con la mochila equipada.
 
 En este equipo se desactivó la ventana de carga inicial de Forge y NeoForge en sus carpetas de prueba. Esa configuración no forma parte de los JAR publicados.
 

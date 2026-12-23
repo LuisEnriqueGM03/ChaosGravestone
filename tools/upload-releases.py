@@ -54,7 +54,7 @@ def main():
             if loader == 'fabric':
                 metadata = json.loads(jar.read('fabric.mod.json'))
                 assert metadata['version'] == version
-                assert metadata['depends']['minecraft'] == '~1.20.1'
+                assert metadata['depends']['minecraft'] == '>=1.20.1 <1.20.2'
                 assert metadata['authors'] == ['Goddark83']
             else:
                 metadata = tomllib.loads(jar.read('META-INF/mods.toml').decode())['mods'][0]

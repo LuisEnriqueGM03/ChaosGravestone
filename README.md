@@ -9,7 +9,21 @@ Mod de lápidas para **Minecraft 1.20.1**, para **Fabric**, **NeoForge** y **For
 - Pestaña creativa "Lápidas" para decorar.
 - Español e inglés.
 
-Integración con Accessories, Trinkets/Curios, Travelers Backpack y Cosmetic Armor: pendiente.
+## Experiencia
+
+La lápida guarda el 100 % de la experiencia y la devuelve al abrirla; si se rompe, cae en orbes. Se ajusta con `storeExperience` y `experiencePercent` (0-100) en la configuración.
+
+## Mods de accesorios
+
+Todos son opcionales. Sus ranuras van a la lápida y cada objeto vuelve a la suya; se respetan las reglas de cada mod (objetos que se conservan al morir, maldición de desaparición).
+
+| Cargador | Mods compatibles |
+|---|---|
+| Fabric | Trinkets, Accessories, Traveler's Backpack |
+| NeoForge | Curios, Accessories, Traveler's Backpack, Cosmetic Armor Reworked, Sophisticated Backpacks (la mochila va entera, en su ranura de Curios o en el inventario) |
+| Forge | Curios, Accessories, Ohmega, Traveler's Backpack, Cosmetic Armor Reworked, Sophisticated Backpacks (la mochila va entera, en su ranura de Curios o en el inventario) |
+
+Los mods que usan las ranuras de Trinkets, Curios, Accessories u Ohmega funcionan sin nada más.
 
 Autor: **Goddark83**. Las ramas `fabric-1.20.1`, `neoforge-1.20.1` y `forge-1.20.1` seleccionan su cargador de forma predeterminada mediante `default_loader` en `gradle.properties`.
 
@@ -55,7 +69,7 @@ java tools/TextureGen.java
 
 ## Configuración
 
-`config/chaosgravestone.json`: protección, desbloqueo por tiempo, coordenadas al morir y estilo (`"auto"` o un id fijo).
+`config/chaosgravestone.json`: protección, desbloqueo por tiempo, experiencia, coordenadas al morir y estilo (`"auto"` o un id fijo).
 
 ## Licencia
 

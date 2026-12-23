@@ -1,5 +1,10 @@
 package com.chaos.gravestone;
 
+import com.chaos.gravestone.compat.TrinketsProvider;
+import com.chaos.gravestone.compat.AccessoriesProvider;
+import com.chaos.gravestone.compat.TravelersBackpackProvider;
+import com.chaos.gravestone.storage.ProviderRegistry;
+import net.fabricmc.loader.api.FabricLoader;
 import com.chaos.gravestone.network.TotemSkullPayload;
 
 import net.fabricmc.api.ModInitializer;
@@ -21,6 +26,16 @@ public class ChaosGravestoneFabric implements ModInitializer {
 		ModParticles.register((id, type) -> Registry.register(BuiltInRegistries.PARTICLE_TYPE, id, type));
 
 		ChaosGravestone.init();
+		// Mods de ranuras (opcionales): cada clase solo se carga si su mod está.
+		if (FabricLoader.getInstance().isModLoaded("trinkets")) {
+			ProviderRegistry.register(new TrinketsProvider());
+		}
+		if (FabricLoader.getInstance().isModLoaded("accessories")) {
+			ProviderRegistry.register(new AccessoriesProvider());
+		}
+		if (FabricLoader.getInstance().isModLoaded("travelersbackpack")) {
+			ProviderRegistry.register(new TravelersBackpackProvider());
+		}
         net.fabricmc.fabric.api.event.player.PlayerBlockBreakEvents.BEFORE.register((world, player, pos, state, entity) ->
             !(entity instanceof com.chaos.gravestone.block.GravestoneBlockEntity grave)
                 || grave.isDecorative() || grave.isOwner(player));
