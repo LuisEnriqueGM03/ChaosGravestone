@@ -190,7 +190,13 @@ public final class SelfTest {
 		if (ticks == graveStart + 165) {
 			shot(mc, "creative_tab_b");
 		}
-		if (ticks == graveStart + 175) {
+		// Regresiones: muertes reales (ranuras, lava, muerte cancelada, config...).
+		if (ticks == graveStart + 170) {
+			MinecraftServer server = mc.getSingleplayerServer();
+			UUID id = mc.player.getUUID();
+			server.execute(() -> RegressionTest.run(server.getPlayerList().getPlayer(id)));
+		}
+		if (ticks == graveStart + 200) {
 			ChaosGravestone.LOGGER.info("[selftest] terminado ({})", Services.PLATFORM.name());
 			mc.stop();
 		}
