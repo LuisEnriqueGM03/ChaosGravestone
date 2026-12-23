@@ -6,7 +6,8 @@ modId = "${mod_id}"
 version = "${version}"
 displayName = "${mod_name}"
 authors = "${mod_author}"
-description = '''Lápidas protegidas con restauración de inventario, 18 estilos y brújulas para localizar y recuperar tus objetos.'''
+logoFile = "chaosgravestone.png"
+description = "Protected gravestones with inventory restoration and grave compasses."
 [[dependencies.${mod_id}]]
 modId = "forge"
 mandatory = true
