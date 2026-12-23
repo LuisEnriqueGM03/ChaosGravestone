@@ -1,4 +1,4 @@
-# Validación de Chaos Gravestone 1.1.0 para Minecraft 1.20.1
+# Validación de Chaos Gravestone 1.3.0 para Minecraft 1.20.1
 
 Autor del mod: **Goddark83**.
 

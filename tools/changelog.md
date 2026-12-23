@@ -1,12 +1,20 @@
-## Chaos Gravestone 1.1.0 para Minecraft 1.20.1
+## Chaos Gravestone 1.3.0 para Minecraft 1.20.1
 
-- Versiones para Fabric, NeoForge y Forge con Java 17.
-- Lápidas protegidas, restauración a la ranura original, 18 estilos y brújulas con partículas.
-- Brújula de ender con receta vinculada y teletransporte entre dimensiones.
-- Conserva las brújulas pendientes al reiniciar el servidor.
-- Cancela el teletransporte cuando no existe un destino seguro y comprueba la identidad de la tumba.
-- Conserva los objetos si falla la colocación de la lápida y aplica protección de rotura también en creativo.
+Autor: **Goddark83**.
 
-Instalar en cliente y servidor. Fabric requiere Fabric API.
+### Nuevo
 
-Validación: compilación, autoprueba en una partida aislada, restauración de inventario y NBT, recetas, partículas, teletransporte y recursos.
+- **Experiencia en la lápida.** Se guarda el 100 % al morir y se devuelve al abrirla. Se ajusta en `config/chaosgravestone.json` con `storeExperience` y `experiencePercent`.
+- **Mods de accesorios.** Lo que llevas puesto va a la lápida y vuelve a su misma ranura. Todos son opcionales:
+  - **Fabric:** Trinkets, Accessories y Traveler's Backpack.
+  - **NeoForge:** Curios, Accessories, Traveler's Backpack y Cosmetic Armor Reworked.
+  - **Forge:** Curios, Accessories, Ohmega, Traveler's Backpack y Cosmetic Armor Reworked.
+- Nuevo icono del mod.
+
+### Correcciones
+
+- Los objetos ya no se descolocan al abrir la lápida.
+- No se pierden objetos al morir en lava ni si falla la colocación de la lápida.
+- Si otro mod cancela la muerte, el jugador conserva su inventario.
+
+Requiere Java 17. Instalar en cliente y servidor. Fabric requiere Fabric API.
