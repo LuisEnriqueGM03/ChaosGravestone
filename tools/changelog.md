@@ -11,4 +11,4 @@ Autor: **Goddark83**.
 
 Instalar en cliente y servidor. Fabric requiere Fabric API. NeoForge 26.3 utiliza una versión estable.
 
-Validación: compilación y autoprueba en una partida aislada para cada cargador. Integraciones con inventarios de accesorios pendientes.
+Validación: compilación y autoprueba en una partida aislada para cada cargador.
