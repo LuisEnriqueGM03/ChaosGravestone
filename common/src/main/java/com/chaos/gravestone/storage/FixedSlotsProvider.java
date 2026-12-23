@@ -79,6 +79,7 @@ public abstract class FixedSlotsProvider implements SlotProvider {
 			return false;
 		}
 		set(player, slot, entry.stack().copy());
-		return true;
+		// Si el mod la rechaza (¿la aceptó?), el objeto se entrega al jugador en vez de perderse.
+		return !get(player, slot).isEmpty();
 	}
 }

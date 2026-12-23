@@ -1,5 +1,6 @@
 package com.chaos.gravestone;
 
+import com.chaos.gravestone.compat.AccessoriesProvider;
 import com.chaos.gravestone.client.ChaosGravestoneClient;
 import com.chaos.gravestone.client.ChaosGravestoneNeoForgeClient;
 import com.chaos.gravestone.compat.CosmeticArmorProvider;
@@ -31,6 +32,9 @@ public class ChaosGravestoneNeoForge {
 		// Mods de ranuras (opcionales): cada clase solo se carga si su mod está.
 		if (ModList.get().isLoaded("curios")) {
 			ProviderRegistry.register(new CuriosProvider());
+		}
+		if (ModList.get().isLoaded("accessories")) {
+			ProviderRegistry.register(new AccessoriesProvider());
 		}
 		if (ModList.get().isLoaded("travelersbackpack")) {
 			ProviderRegistry.register(new TravelersBackpackProvider());

@@ -104,7 +104,7 @@ public final class LogicTest {
 				return BuiltInRegistries.ITEM.getOptional(ResourceLocation.fromNamespaceAndPath("travelersbackpack", "standard"))
 						.orElse(null);
 			}
-			return Items.DIAMOND_HELMET;
+			return provider.id().equals("ohmega") ? RegressionTest.ohmegaItem : Items.DIAMOND_HELMET;
 		}
 	}
 

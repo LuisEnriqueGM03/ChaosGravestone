@@ -24,13 +24,12 @@ minecraft {
 	runs {
 		configureEach {
 			workingDir = layout.projectDirectory.dir('run')
-			args '--mixin.config', "${mod.mod_id}.mixins.json"
+			args '--mixin.config', "${mod.mod_id}.mixins.json", '--mixin.config', "${mod.mod_id}.forge.mixins.json"
 		}
 		register('client') {
 			// Autoprueba visual: ./gradlew -p forge runClient -Pselftest (necesita forge/run/saves/selftest).
 			if (project.hasProperty('selftest')) {
 				systemProperty 'chaosgravestone.selftest', 'true'
-				args '--quickPlaySingleplayer', 'selftest'
 			}
 		}
 		register('server') {
@@ -49,6 +48,11 @@ repositories {
 		url = 'https://api.modrinth.com/maven'
 		content { includeGroup('maven.modrinth') }
 	}
+	// Curios para Forge 1.21.1: port no oficial, solo en CurseForge
+	maven {
+		url = 'https://cursemaven.com'
+		content { includeGroup('curse.maven') }
+	}
 	// Cosmetic Armor Reworked: solo publica en las releases de GitHub
 	ivy {
 		url = 'https://github.com/zlainsama/CosmeticArmorReworked/releases/download/'
@@ -63,10 +67,18 @@ dependencies {
 	compileOnly 'org.jetbrains:annotations:24.1.0'
 
 	// Compatibilidad opcional: solo para compilar, el mod no los exige.
+	compileOnly "curse.maven:${mod.curios_forge}"
+	compileOnly "maven.modrinth:ohmega:${mod.ohmega_forge}"
 	compileOnly "maven.modrinth:travelersbackpack:${mod.travelersbackpack_forge}"
 	compileOnly "zlainsama:cosmeticarmorreworked:${mod.cosmeticarmor_forge}"
-	// Para probarlos en desarrollo: ./gradlew -p forge runClient -Pselftest -Pcompat=backpack,cosmetic
+	// Para probarlos en desarrollo: ./gradlew -p forge runClient -Pselftest -Pcompat=curios,ohmega,backpack,cosmetic
 	def compat = ((project.findProperty('compat') ?: '') as String).split(',') as List
+	if ('curios' in compat) {
+		runtimeOnly "curse.maven:${mod.curios_forge}"
+	}
+	if ('ohmega' in compat) {
+		runtimeOnly "maven.modrinth:ohmega:${mod.ohmega_forge}"
+	}
 	if ('backpack' in compat) {
 		runtimeOnly "maven.modrinth:travelersbackpack:${mod.travelersbackpack_forge}"
 	}
@@ -102,6 +114,11 @@ jar {
 	}
 	manifest {
 		// Forge carga los mixins declarados aquí.
-		attributes('MixinConfigs': "${mod.mod_id}.mixins.json")
+		attributes('MixinConfigs': "${mod.mod_id}.mixins.json,${mod.mod_id}.forge.mixins.json")
 	}
+}
+
+// Ranuras de prueba de Trinkets/Curios: solo al probar con -Pcompat, nunca en el jar publicado.
+if (project.findProperty('compat')) {
+	sourceSets.main.resources.srcDir '../common/src/compat/resources'
 }
