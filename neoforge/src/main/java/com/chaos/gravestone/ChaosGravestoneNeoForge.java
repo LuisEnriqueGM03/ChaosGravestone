@@ -1,5 +1,10 @@
 package com.chaos.gravestone;
 
+import com.chaos.gravestone.compat.CuriosProvider;
+import com.chaos.gravestone.compat.TrinketsProvider;
+import com.chaos.gravestone.compat.TravelersBackpackProvider;
+import com.chaos.gravestone.storage.ProviderRegistry;
+import net.neoforged.fml.ModList;
 import com.chaos.gravestone.client.ChaosGravestoneClient;
 import com.chaos.gravestone.client.ChaosGravestoneNeoForgeClient;
 import com.chaos.gravestone.network.TotemSkullPayload;
@@ -23,6 +28,16 @@ public class ChaosGravestoneNeoForge {
 
 	public ChaosGravestoneNeoForge(IEventBus modBus, Dist dist) {
 		ChaosGravestone.init();
+		// Mods de ranuras (opcionales): cada clase solo se carga si su mod está.
+		if (ModList.get().isLoaded("curios")) {
+			ProviderRegistry.register(new CuriosProvider());
+		}
+		if (ModList.get().isLoaded("trinkets_updated")) {
+			ProviderRegistry.register(new TrinketsProvider());
+		}
+		if (ModList.get().isLoaded("travelersbackpack")) {
+			ProviderRegistry.register(new TravelersBackpackProvider());
+		}
 
 		modBus.addListener(RegisterEvent.class, ChaosGravestoneNeoForge::register);
 		modBus.addListener(RegisterPayloadHandlersEvent.class, ChaosGravestoneNeoForge::registerPayloads);
@@ -41,7 +56,7 @@ public class ChaosGravestoneNeoForge {
 		});
 		NeoForge.EVENT_BUS.addListener((ServerTickEvent.Post event) -> GravestoneCompass.tick(event.getServer()));
 
-        NeoForge.EVENT_BUS.addListener(net.neoforged.neoforge.event.level.BlockEvent.BreakEvent.class, event -> {
+        NeoForge.EVENT_BUS.addListener(net.neoforged.neoforge.event.level.block.BreakBlockEvent.class, event -> {
             if (event.getLevel().getBlockEntity(event.getPos()) instanceof com.chaos.gravestone.block.GravestoneBlockEntity grave
                     && !grave.isDecorative() && !grave.isOwner(event.getPlayer())) event.setCanceled(true);
         });

@@ -82,7 +82,7 @@ public final class ModBlocks {
 	}
 
 	public static void registerRecipeSerializers(Registrar<RecipeSerializer<?>> registrar) {
-		ENDER_GRAVE_COMPASS_RECIPE = new RecipeSerializer<>(com.mojang.serialization.MapCodec.unit(EnderGraveCompassRecipe::new), net.minecraft.network.codec.StreamCodec.unit(new EnderGraveCompassRecipe()));
+		ENDER_GRAVE_COMPASS_RECIPE = new RecipeSerializer<>(com.mojang.serialization.MapCodec.unit(EnderGraveCompassRecipe.INSTANCE), net.minecraft.network.codec.StreamCodec.unit(EnderGraveCompassRecipe.INSTANCE));
 		registrar.register(id("ender_grave_compass"), ENDER_GRAVE_COMPASS_RECIPE);
 	}
 
