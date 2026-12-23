@@ -34,7 +34,7 @@ public final class ChaosGravestoneNeoForgeClient {
 			NeoForge.EVENT_BUS.addListener((ClientTickEvent.Post event) -> SelfTest.tick(Minecraft.getInstance()));
 			// Simula un mod de revivir: cancela la muerte antes que nadie y deja al jugador con vida.
 			NeoForge.EVENT_BUS.addListener(EventPriority.HIGHEST, false, LivingDeathEvent.class, event -> {
-				if (LogicTest.cancelNextDeath && event.getEntity() instanceof ServerPlayer player) {
+				if ((LogicTest.cancelNextDeath || RegressionTest.cancelNextDeath) && event.getEntity() instanceof ServerPlayer player) {
 					player.setHealth(1.0F);
 					event.setCanceled(true);
 				}

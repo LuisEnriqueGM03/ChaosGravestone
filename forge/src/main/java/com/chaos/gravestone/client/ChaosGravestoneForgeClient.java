@@ -62,7 +62,7 @@ public final class ChaosGravestoneForgeClient {
 					SelfTest.tick(Minecraft.getInstance()));
 			// Simula un mod de revivir: cancela la muerte antes que nadie y deja al jugador con vida.
 			MinecraftForge.EVENT_BUS.addListener(EventPriority.HIGHEST, false, LivingDeathEvent.class, event -> {
-				if (LogicTest.cancelNextDeath && event.getEntity() instanceof ServerPlayer player) {
+				if ((LogicTest.cancelNextDeath || RegressionTest.cancelNextDeath) && event.getEntity() instanceof ServerPlayer player) {
 					player.setHealth(1.0F);
 					event.setCanceled(true);
 				}

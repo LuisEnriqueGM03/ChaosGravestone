@@ -30,7 +30,7 @@ public class ChaosGravestoneFabricClient implements ClientModInitializer {
 			ClientTickEvents.END_CLIENT_TICK.register(SelfTest::tick);
 			// Simula un mod de revivir: cancela la muerte y deja al jugador con vida.
 			ServerLivingEntityEvents.ALLOW_DEATH.register((entity, source, amount) -> {
-				if (LogicTest.cancelNextDeath && entity instanceof ServerPlayer) {
+				if ((LogicTest.cancelNextDeath || RegressionTest.cancelNextDeath) && entity instanceof ServerPlayer) {
 					entity.setHealth(1.0F);
 					return false;
 				}

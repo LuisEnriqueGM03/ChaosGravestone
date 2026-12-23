@@ -130,6 +130,7 @@ public class GravestoneBlockEntity extends BlockEntity {
 	public void restoreTo(ServerPlayer player) {
 		// Antes de nada: al reaparecer su brújula pudo ocupar la ranura de alguno de los objetos.
 		GravestoneCompass.removeFrom(player, graveId);
+		List<ItemStack> displaced = new ArrayList<>();
 		for (StoredEntry entry : entries) {
 			SlotProvider provider = ProviderRegistry.get(entry.providerId());
 			boolean placed = false;
@@ -141,9 +142,11 @@ public class GravestoneBlockEntity extends BlockEntity {
 				}
 			}
 			if (!placed) {
-				giveOrDrop(player, entry.stack().copy());
+				displaced.add(entry.stack().copy());
 			}
 		}
+		// Al final: si se repartieran sobre la marcha ocuparían la ranura de objetos aún por colocar.
+		displaced.forEach(stack -> giveOrDrop(player, stack));
 		entries.clear();
 		itemCount = 0;
 		if (storedXp > 0) {

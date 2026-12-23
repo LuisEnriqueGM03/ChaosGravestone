@@ -56,20 +56,23 @@ public final class GravestoneManager {
 			contents.forEach(e -> Containers.dropItemStack(level, player.getX(), player.getY(), player.getZ(), e.stack()));
 			return;
 		}
+
+		BlockState state = ModBlocks.get(GravestoneVariant.choose(level, spot)).defaultBlockState()
+				.setValue(GravestoneBlock.FACING, player.getDirection().getOpposite());
+		if (level.setBlockAndUpdate(spot, state) && level.getBlockEntity(spot) instanceof GravestoneBlockEntity grave) {
+			grave.init(player, contents, cause, xp);
+			GravestoneCompass.addPending(player,
+					new GravestoneCompass.GraveRef(grave.getGraveId(), GlobalPos.of(level.dimension(), spot)));
+		} else {
+			// Otro mod impidió colocarla: al suelo en vez de perderlo.
+			contents.forEach(e -> Containers.dropItemStack(level, player.getX(), player.getY(), player.getZ(), e.stack()));
+			return;
+		}
 		if (cfg.storeExperience) {
 			// Sin XP vanilla no suelta orbes (getBaseExperienceReward depende del nivel); el resto se pierde.
 			player.experienceLevel = 0;
 			player.experienceProgress = 0.0F;
 			player.totalExperience = 0;
-		}
-
-		BlockState state = ModBlocks.get(GravestoneVariant.choose(level, spot)).defaultBlockState()
-				.setValue(GravestoneBlock.FACING, player.getDirection().getOpposite());
-		level.setBlockAndUpdate(spot, state);
-		if (level.getBlockEntity(spot) instanceof GravestoneBlockEntity grave) {
-			grave.init(player, contents, cause, xp);
-			GravestoneCompass.addPending(player,
-					new GravestoneCompass.GraveRef(grave.getGraveId(), GlobalPos.of(level.dimension(), spot)));
 		}
 
 		if (cfg.showCoordinates) {
@@ -99,7 +102,7 @@ public final class GravestoneManager {
 		return level >= 15 ? 37 + (level - 15) * 5 : 7 + level * 2;
 	}
 
-	/** Hueco más cercano al punto de muerte: reemplazable y sin lava. */
+	/** Hueco más cercano al punto de muerte: reemplazable y sin lava; si no hay, ver {@link #findSpotInLava}. */
 	@Nullable
 	private static BlockPos findSpot(ServerLevel level, BlockPos origin) {
 		int minY = level.getMinBuildHeight() + 1;
@@ -126,6 +129,26 @@ public final class GravestoneManager {
 				}
 			}
 		}
-		return best;
+		return best != null ? best : findSpotInLava(level, start, maxY);
+	}
+
+	/**
+	 * Hundido en lava: los objetos sueltos arderían, así que la lápida va a la superficie de la lava
+	 * o, si está tapada, dentro de la propia lava. {@code null} si no se murió en lava.
+	 */
+	@Nullable
+	private static BlockPos findSpotInLava(ServerLevel level, BlockPos start, int maxY) {
+		if (!level.getFluidState(start).is(FluidTags.LAVA)) {
+			return null;
+		}
+		BlockPos.MutableBlockPos pos = start.mutable();
+		while (pos.getY() < maxY && level.getFluidState(pos).is(FluidTags.LAVA)) {
+			pos.move(0, 1, 0);
+		}
+		BlockState top = level.getBlockState(pos);
+		if (top.canBeReplaced() && !top.getFluidState().is(FluidTags.LAVA)) {
+			return pos.immutable();
+		}
+		return level.getBlockState(start).canBeReplaced() ? start : null;
 	}
 }

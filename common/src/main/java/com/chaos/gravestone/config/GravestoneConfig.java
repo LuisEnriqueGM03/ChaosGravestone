@@ -43,11 +43,12 @@ public final class GravestoneConfig {
 		if (Files.exists(file)) {
 			try (Reader reader = Files.newBufferedReader(file)) {
 				GravestoneConfig loaded = GSON.fromJson(reader, GravestoneConfig.class);
-				if (loaded != null) {
-					instance = loaded;
-				}
+				instance = loaded != null ? loaded : new GravestoneConfig();
 			} catch (IOException | RuntimeException e) {
-				ChaosGravestone.LOGGER.error("Config inválida, usando valores por defecto", e);
+				instance = new GravestoneConfig();
+				// No se reescribe: así se puede corregir el error sin perder los ajustes.
+				ChaosGravestone.LOGGER.error("Config inválida, usando valores por defecto; no se modifica {}", file, e);
+				return;
 			}
 		}
 		try (Writer writer = Files.newBufferedWriter(file)) {

@@ -178,7 +178,10 @@ public final class SelfTest {
 			mc.setScreen(null);
 			MinecraftServer server = mc.getSingleplayerServer();
 			UUID id = mc.player.getUUID();
-			server.execute(() -> LogicTest.run(server.getPlayerList().getPlayer(id), origin, farGraveId, farPos));
+			server.execute(() -> {
+				LogicTest.run(server.getPlayerList().getPlayer(id), origin, farGraveId, farPos);
+				RegressionTest.run(server.getPlayerList().getPlayer(id));
+			});
 		}
 		if (ticks == graveStart + 200) {
 			ChaosGravestone.LOGGER.info("[selftest] terminado ({})", Services.PLATFORM.name());
