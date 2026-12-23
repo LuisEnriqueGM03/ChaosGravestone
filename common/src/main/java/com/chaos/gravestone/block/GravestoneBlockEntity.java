@@ -23,13 +23,16 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.game.ClientGamePacketListener;
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.Containers;
+import net.minecraft.world.entity.ExperienceOrb;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.Vec3;
 
 public class GravestoneBlockEntity extends BlockEntity {
 
@@ -46,13 +49,15 @@ public class GravestoneBlockEntity extends BlockEntity {
 	private Component deathCause;
 	/** Número de objetos; en el cliente sustituye a {@link #entries}, que no se sincroniza. */
 	private int itemCount;
+	/** Puntos de experiencia guardados; se devuelven al abrirla o caen como orbes si se rompe. */
+	private int storedXp;
 	private final List<StoredEntry> entries = new ArrayList<>();
 
 	public GravestoneBlockEntity(BlockPos pos, BlockState state) {
 		super(ModBlocks.GRAVESTONE_ENTITY, pos, state);
 	}
 
-	public void init(ServerPlayer player, List<StoredEntry> contents, Component cause) {
+	public void init(ServerPlayer player, List<StoredEntry> contents, Component cause, int xp) {
 		this.owner = player.getUUID();
 		this.ownerName = player.getGameProfile().name();
 		this.deathTime = player.level().getGameTime();
@@ -62,6 +67,7 @@ public class GravestoneBlockEntity extends BlockEntity {
 		this.entries.clear();
 		this.entries.addAll(contents);
 		this.itemCount = contents.size();
+		this.storedXp = xp;
 		setChanged();
 		if (level != null) {
 			level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), Block.UPDATE_CLIENTS);
@@ -103,6 +109,10 @@ public class GravestoneBlockEntity extends BlockEntity {
 		return itemCount;
 	}
 
+	public int getStoredXp() {
+		return storedXp;
+	}
+
 	public boolean canOpen(Player player) {
 		GravestoneConfig cfg = GravestoneConfig.get();
 		if (!cfg.protectedByOwner || owner == null || owner.equals(player.getUUID())) {
@@ -139,6 +149,10 @@ public class GravestoneBlockEntity extends BlockEntity {
 		displaced.forEach(stack -> giveOrDrop(player, stack));
 		entries.clear();
 		itemCount = 0;
+		if (storedXp > 0) {
+			player.giveExperiencePoints(storedXp);
+			storedXp = 0;
+		}
 		setChanged();
 	}
 
@@ -153,6 +167,10 @@ public class GravestoneBlockEntity extends BlockEntity {
 		}
 		entries.clear();
 		itemCount = 0;
+		if (storedXp > 0 && level instanceof ServerLevel serverLevel) {
+			ExperienceOrb.award(serverLevel, Vec3.atCenterOf(worldPosition), storedXp);
+			storedXp = 0;
+		}
 	}
 
 	private static void giveOrDrop(ServerPlayer player, ItemStack stack) {
@@ -176,6 +194,7 @@ public class GravestoneBlockEntity extends BlockEntity {
         super.saveAdditional(output);
         saveDisplay(output);
         output.putLong("deathTime", deathTime);
+        output.putInt("storedXp", storedXp);
         output.store("entries", StoredEntry.CODEC.listOf(), entries);
     }
     @Override
@@ -185,6 +204,7 @@ public class GravestoneBlockEntity extends BlockEntity {
         graveId = input.read("graveId", net.minecraft.core.UUIDUtil.CODEC).orElse(graveId);
         ownerName = input.getStringOr("ownerName", "");
         deathTime = input.getLongOr("deathTime", 0L);
+        storedXp = input.getIntOr("storedXp", 0);
         deathMillis = input.getLongOr("deathMillis", 0L);
         deathDay = input.getLongOr("deathDay", 0L);
         deathCause = input.read("deathCause", net.minecraft.network.chat.ComponentSerialization.CODEC).orElse(null);

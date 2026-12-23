@@ -1,5 +1,8 @@
 package com.chaos.gravestone;
 
+import com.chaos.gravestone.compat.OhmegaProvider;
+import com.chaos.gravestone.storage.ProviderRegistry;
+import net.minecraftforge.fml.ModList;
 import com.chaos.gravestone.client.ChaosGravestoneForgeClient;
 
 import net.minecraftforge.event.entity.living.LivingDeathEvent;
@@ -20,6 +23,10 @@ public class ChaosGravestoneForge {
 
     public ChaosGravestoneForge(FMLJavaModLoadingContext context) {
         ChaosGravestone.init();
+		// Mods de ranuras (opcionales): cada clase solo se carga si su mod está.
+		if (ModList.isLoaded("ohmega")) {
+			ProviderRegistry.register(new OhmegaProvider());
+		}
         ForgeNetwork.register();
         RegisterEvent.getBus(context.getModBusGroup()).addListener(ChaosGravestoneForge::register);
 		// La lápida se crea aquí, después de que cualquier otro mod haya podido cancelar la muerte.
