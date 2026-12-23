@@ -9,7 +9,21 @@ Mod de lápidas para **Minecraft 26.3**, para **Fabric**, **NeoForge** y **Forge
 - Pestaña creativa "Lápidas" para decorar.
 - Español e inglés.
 
-Integración con Accessories, Trinkets/Curios, Travelers Backpack y Cosmetic Armor: pendiente.
+## Experiencia
+
+La lápida guarda el 100 % de la experiencia y la devuelve al abrirla; si se rompe, cae en orbes. Se ajusta con `storeExperience` y `experiencePercent` (0-100) en la configuración.
+
+## Mods de accesorios
+
+Todos son opcionales. Sus ranuras van a la lápida y cada objeto vuelve a la suya; se respetan las reglas de cada mod (objetos que se conservan al morir, maldición de desaparición).
+
+| Cargador | Mods compatibles |
+|---|---|
+| Fabric | Trinkets Updated, Traveler's Backpack |
+| NeoForge | Curios, Trinkets Updated, Traveler's Backpack, Sophisticated Backpacks (la mochila va entera, en su ranura de Curios o en el inventario) |
+| Forge | Ohmega |
+
+Los mods que usan las ranuras de Trinkets, Curios, Accessories u Ohmega funcionan sin nada más.
 
 Autor: **Goddark83**. Las ramas `fabric-26.3`, `neoforge-26.3` y `forge-26.3` seleccionan su cargador de forma predeterminada mediante `default_loader` en `gradle.properties`.
 
@@ -53,7 +67,7 @@ java tools/TextureGen.java
 
 ## Configuración
 
-`config/chaosgravestone.json`: protección, desbloqueo por tiempo, coordenadas al morir y estilo (`"auto"` o un id fijo).
+`config/chaosgravestone.json`: protección, desbloqueo por tiempo, experiencia, coordenadas al morir y estilo (`"auto"` o un id fijo).
 
 ## Licencia
 
@@ -61,7 +75,7 @@ MIT
 
 ## Minecraft 26.3
 
-Fabric API 0.162.0+26.3, NeoForge 26.3.0.76 y Forge 66.0.10. Instalar el JAR del cargador elegido en cliente y servidor. No mezclar JAR de distintos cargadores.
+Fabric API 0.170.0+26.3, NeoForge 26.3.0.119 (mínimo 26.3.0.76) y Forge 66.0.10. Instalar el JAR del cargador elegido en cliente y servidor. No mezclar JAR de distintos cargadores.
 
 Las brújulas pendientes se guardan con el mundo para sobrevivir a reinicios. El teletransporte se cancela cuando no hay un lugar seguro y verifica la identidad de la tumba. Si falla la colocación de la lápida, se sueltan los objetos para conservarlos. La protección de rotura se aplica también en creativo.
 
