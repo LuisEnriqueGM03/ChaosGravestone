@@ -13,7 +13,9 @@ import net.minecraft.tags.BiomeTags;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.biome.Biomes;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.level.block.sounds.BlockSoundSet;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 
 /**
  * Estilos de lápida. Las texturas, modelos y blockstates de cada id los genera tools/TextureGen.java.
@@ -21,30 +23,30 @@ import net.minecraft.world.level.block.SoundType;
  * Amatista, cobre, cuarzo y dorada no salen solas: son para decorar (pestaña creativa) o forzarlas en la config.
  */
 public enum GravestoneVariant {
-	CLASSIC("gravestone", SoundType.STONE, 0),
-	MOSSY("mossy_gravestone", SoundType.STONE, 0),
-	SANDSTONE("sandstone_gravestone", SoundType.STONE, 0),
-	FROST("frost_gravestone", SoundType.STONE, 0),
-	DEEPSLATE("deepslate_gravestone", SoundType.DEEPSLATE_BRICKS, 0),
-	NETHER("nether_gravestone", SoundType.NETHER_BRICKS, 4),
-	END("end_gravestone", SoundType.STONE, 3),
-	PRISMARINE("prismarine_gravestone", SoundType.STONE, 2),
-	CHERRY("cherry_gravestone", SoundType.STONE, 0),
-	AMETHYST("amethyst_gravestone", SoundType.AMETHYST, 3),
-	COPPER("copper_gravestone", SoundType.COPPER, 0),
-	QUARTZ("quartz_gravestone", SoundType.STONE, 0),
-	GILDED("gilded_gravestone", SoundType.STONE, 0),
-	SCULK("sculk_gravestone", SoundType.SCULK_CATALYST, 3),
-	CRIMSON("crimson_gravestone", SoundType.NETHER_BRICKS, 2),
-	WARPED("warped_gravestone", SoundType.NETHER_BRICKS, 2),
-	TERRACOTTA("terracotta_gravestone", SoundType.STONE, 0),
-	MUSHROOM("mushroom_gravestone", SoundType.STONE, 0);
+	CLASSIC("gravestone", BlockSoundSets.STONE, 0),
+	MOSSY("mossy_gravestone", BlockSoundSets.STONE, 0),
+	SANDSTONE("sandstone_gravestone", BlockSoundSets.STONE, 0),
+	FROST("frost_gravestone", BlockSoundSets.STONE, 0),
+	DEEPSLATE("deepslate_gravestone", BlockSoundSets.DEEPSLATE_BRICKS, 0),
+	NETHER("nether_gravestone", BlockSoundSets.NETHER_BRICKS, 4),
+	END("end_gravestone", BlockSoundSets.STONE, 3),
+	PRISMARINE("prismarine_gravestone", BlockSoundSets.STONE, 2),
+	CHERRY("cherry_gravestone", BlockSoundSets.STONE, 0),
+	AMETHYST("amethyst_gravestone", BlockSoundSets.AMETHYST_BLOCK, 3),
+	COPPER("copper_gravestone", BlockSoundSets.COPPER, 0),
+	QUARTZ("quartz_gravestone", BlockSoundSets.STONE, 0),
+	GILDED("gilded_gravestone", BlockSoundSets.STONE, 0),
+	SCULK("sculk_gravestone", BlockSoundSets.SCULK_CATALYST, 3),
+	CRIMSON("crimson_gravestone", BlockSoundSets.NETHER_BRICKS, 2),
+	WARPED("warped_gravestone", BlockSoundSets.NETHER_BRICKS, 2),
+	TERRACOTTA("terracotta_gravestone", BlockSoundSets.STONE, 0),
+	MUSHROOM("mushroom_gravestone", BlockSoundSets.STONE, 0);
 
 	private final String id;
-	private final SoundType sound;
+	private final ResourceKey<BlockSoundSet> sound;
 	private final int light;
 
-	GravestoneVariant(String id, SoundType sound, int light) {
+	GravestoneVariant(String id, ResourceKey<BlockSoundSet> sound, int light) {
 		this.id = id;
 		this.sound = sound;
 		this.light = light;
@@ -54,7 +56,7 @@ public enum GravestoneVariant {
 		return id;
 	}
 
-	public SoundType sound() {
+	public ResourceKey<BlockSoundSet> sound() {
 		return sound;
 	}
 

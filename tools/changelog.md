@@ -1,6 +1,4 @@
-## Chaos Gravestone 1.3.0 para Minecraft 26.3
-
-Autor: **Goddark83**.
+## Chaos Gravestone 1.3.0 para Minecraft 26.4.1
 
 ### Nuevo
 

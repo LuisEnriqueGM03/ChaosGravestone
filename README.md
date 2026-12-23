@@ -1,6 +1,6 @@
 # Chaos Gravestone
 
-Mod de lápidas para **Minecraft 26.3**, para **Fabric**, **NeoForge** y **Forge**. Al morir queda una lápida protegida con todo tu inventario; al abrirla, cada objeto vuelve a su ranura.
+Mod de lápidas para **Minecraft 26.4.1**, para **Fabric**, **NeoForge** y **Forge**. Al morir queda una lápida protegida con todo tu inventario; al abrirla, cada objeto vuelve a su ranura.
 
 - Lápida solo para su dueño (configurable); si la rompe, todo cae al suelo.
 - 18 estilos que se eligen según bioma, profundidad y dimensión, con nombre, fecha, hora y causa de la muerte grabados.
@@ -25,7 +25,7 @@ Todos son opcionales. Sus ranuras van a la lápida y cada objeto vuelve a la suy
 
 Los mods que usan las ranuras de Trinkets, Curios, Accessories u Ohmega funcionan sin nada más.
 
-Autor: **Goddark83**. Las ramas `fabric-26.3`, `neoforge-26.3` y `forge-26.3` seleccionan su cargador de forma predeterminada mediante `default_loader` en `gradle.properties`.
+Autor: **Goddark83**. Las ramas `fabric-26.4.1`, `neoforge-26.4.1` y `forge-26.4.1` seleccionan su cargador de forma predeterminada mediante `default_loader` en `gradle.properties`.
 
 ## Estructura
 
@@ -33,14 +33,14 @@ Basada en [MultiLoader-Template](https://github.com/jaredlll08/MultiLoader-Templ
 
 | Módulo | Contenido |
 |---|---|
-| `common` | Casi todo el mod (lápidas, brújulas, partículas, renderer, recursos). Se compila dentro de cada cargador para Minecraft 26.3. |
+| `common` | Casi todo el mod (lápidas, brújulas, partículas, renderer, recursos). Se compila dentro de cada cargador para Minecraft 26.4.1. |
 | `fabric` | Arranque, eventos y red con Fabric API. |
 | `neoforge` | Arranque, `RegisterEvent`, eventos y red con NeoForge. |
 | `forge` | Arranque, `RegisterEvent`, eventos y red con Forge. Usa ForgeGradle 7 y comparte el código y los recursos de `common`. |
 
 Lo que depende del cargador pasa por `common/.../platform/Platform` (una implementación por cargador, vía `ServiceLoader`).
 
-Fabric usa Loom sin remapeo, NeoForge usa ModDevGradle y Forge usa ForgeGradle 7. Minecraft 26.3 proporciona nombres oficiales sin ofuscación.
+Fabric usa Loom sin remapeo, NeoForge usa ModDevGradle y Forge usa ForgeGradle 7. Minecraft 26.4.1 proporciona nombres oficiales sin ofuscación.
 
 ## Compilar
 
@@ -73,9 +73,9 @@ java tools/TextureGen.java
 
 MIT
 
-## Minecraft 26.3
+## Minecraft 26.4.1
 
-Fabric API 0.170.0+26.3, NeoForge 26.3.0.119 (mínimo 26.3.0.76) y Forge 66.0.10. Instalar el JAR del cargador elegido en cliente y servidor. No mezclar JAR de distintos cargadores.
+Fabric API 0.170.1+26.4.1, NeoForge 26.4.1.5-beta (mínimo 26.4.1.3-beta) y Forge 68.0.1. Instalar el JAR del cargador elegido en cliente y servidor. No mezclar JAR de distintos cargadores. NeoForge para 26.4.1 todavía es beta.
 
 Las brújulas pendientes se guardan con el mundo para sobrevivir a reinicios. El teletransporte se cancela cuando no hay un lugar seguro y verifica la identidad de la tumba. Si falla la colocación de la lápida, se sueltan los objetos para conservarlos. La protección de rotura se aplica también en creativo.
 
