@@ -332,7 +332,7 @@ public final class SelfTest {
 				new StoredEntry("vanilla", "slot#0", new ItemStack(Items.DIAMOND_SWORD)),
 				new StoredEntry("vanilla", "slot#1", new ItemStack(Items.TORCH, 32)),
 				new StoredEntry("vanilla", "slot#39", new ItemStack(Items.IRON_HELMET))),
-				Component.translatable("death.attack.mob", player.getDisplayName(), Component.literal("Zombie")));
+				Component.translatable("death.attack.mob", player.getDisplayName(), Component.literal("Zombie")), 0);
 		return grave.getGraveId();
 	}
 

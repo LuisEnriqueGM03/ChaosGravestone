@@ -7,6 +7,6 @@
 - Cancela el teletransporte cuando no existe un destino seguro y comprueba la identidad de la tumba.
 - Conserva los objetos si falla la colocación de la lápida y aplica protección de rotura también en creativo.
 
-Instalar en cliente y servidor. Fabric requiere Fabric API. Integraciones con inventarios de accesorios: pendientes.
+Instalar en cliente y servidor. Fabric requiere Fabric API.
 
 Validación: compilación, autoprueba en una partida aislada, restauración de inventario y NBT, recetas, partículas, teletransporte y recursos.
