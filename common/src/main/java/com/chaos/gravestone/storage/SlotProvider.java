@@ -10,8 +10,11 @@ public interface SlotProvider {
 	/** Identificador estable; se guarda en el NBT de la lápida. */
 	String id();
 
-	/** Lee y vacía las ranuras de esta fuente. */
-	List<StoredEntry> capture(ServerPlayer player);
+	/**
+	 * Vacía las ranuras de esta fuente y añade cada objeto a {@code out} en cuanto lo saca: si falla a
+	 * medias, lo ya sacado llega igualmente a la lápida.
+	 */
+	void capture(ServerPlayer player, List<StoredEntry> out);
 
 	/** Devuelve el objeto a su ranura. {@code false} si la ranura está ocupada o ya no existe. */
 	boolean restore(ServerPlayer player, StoredEntry entry);
