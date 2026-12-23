@@ -23,10 +23,12 @@ Las autopruebas crean una partida desechable por cargador y comprueban:
 - Capturas del texto de las lápidas, brújulas, variantes y partículas.
 
 Los JAR se inspeccionan para comprobar autor, versión, Java 25, metadata, receta, servicios de plataforma y definiciones de brújula. Al no estar ofuscado Minecraft 26.2, no requieren refmap de obfuscación.
+- Experiencia: la lápida guarda el 100 % por defecto y la devuelve una sola vez.
+- Mods de accesorios (`-Pcompat=...`): objetos equipados en las ranuras de cada mod, muerte, contenido de la lápida, devolución a la misma ranura y ausencia de duplicados o pérdidas.
 
 ## Alcance
 
-Las pruebas de juego usan un servidor integrado. No se ha realizado una sesión multijugador con dos jugadores ni pruebas con inventarios de accesorios; esas integraciones siguen pendientes.
+Las pruebas de juego usan un servidor integrado. No se ha realizado una sesión multijugador con dos jugadores. Las integraciones de accesorios se prueban con un solo jugador; Sophisticated Backpacks solo se carga junto al mod, sin una muerte con la mochila equipada.
 
 ## Repetir
 

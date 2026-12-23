@@ -9,7 +9,21 @@ Mod de lápidas para **Minecraft 26.2**, para **Fabric**, **NeoForge** y **Forge
 - Pestaña creativa "Lápidas" para decorar.
 - Español e inglés.
 
-Integración con Accessories, Trinkets/Curios, Travelers Backpack y Cosmetic Armor: pendiente.
+## Experiencia
+
+La lápida guarda el 100 % de la experiencia y la devuelve al abrirla; si se rompe, cae en orbes. Se ajusta con `storeExperience` y `experiencePercent` (0-100) en la configuración.
+
+## Mods de accesorios
+
+Todos son opcionales. Sus ranuras van a la lápida y cada objeto vuelve a la suya; se respetan las reglas de cada mod (objetos que se conservan al morir, maldición de desaparición).
+
+| Cargador | Mods compatibles |
+|---|---|
+| Fabric | Trinkets Updated, Traveler's Backpack |
+| NeoForge | Curios, Trinkets Updated, Traveler's Backpack, Sophisticated Backpacks (la mochila va entera, en su ranura de Curios o en el inventario) |
+| Forge | Ohmega (1.5.21; la beta 1.6.0-beta.19 no arranca en Forge 26.2 por un fallo suyo) |
+
+Los mods que usan las ranuras de Trinkets, Curios, Accessories u Ohmega funcionan sin nada más.
 
 Autor: **Goddark83**. Las ramas `fabric-26.2`, `neoforge-26.2` y `forge-26.2` seleccionan su cargador de forma predeterminada mediante `default_loader` en `gradle.properties`.
 
@@ -53,7 +67,7 @@ java tools/TextureGen.java
 
 ## Configuración
 
-`config/chaosgravestone.json`: protección, desbloqueo por tiempo, coordenadas al morir y estilo (`"auto"` o un id fijo).
+`config/chaosgravestone.json`: protección, desbloqueo por tiempo, experiencia, coordenadas al morir y estilo (`"auto"` o un id fijo).
 
 ## Licencia
 
