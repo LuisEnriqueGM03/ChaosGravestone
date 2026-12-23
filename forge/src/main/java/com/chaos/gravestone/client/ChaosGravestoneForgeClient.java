@@ -1,6 +1,9 @@
 package com.chaos.gravestone.client;
 import com.chaos.gravestone.ModBlocks;
 import com.chaos.gravestone.ModParticles;
+import net.minecraftforge.event.entity.living.LivingDeathEvent;
+import net.minecraftforge.eventbus.api.listener.Priority;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.client.Minecraft;
 import net.minecraftforge.client.event.EntityRenderersEvent;
 import net.minecraftforge.client.event.RegisterParticleProvidersEvent;
@@ -14,6 +17,16 @@ public final class ChaosGravestoneForgeClient {
             event.registerSpriteSet(ModParticles.SKULL, SkullParticle.Provider::gray);
             event.registerSpriteSet(ModParticles.GOLD_SKULL, SkullParticle.Provider::gold);
         });
-        if (SelfTest.enabled()) TickEvent.ClientTickEvent.Post.BUS.addListener(event -> SelfTest.tick(Minecraft.getInstance()));
+		if (SelfTest.enabled()) {
+			TickEvent.ClientTickEvent.Post.BUS.addListener(event -> SelfTest.tick(Minecraft.getInstance()));
+			// Simula un mod de revivir: cancela la muerte antes que nadie y deja al jugador con vida.
+			LivingDeathEvent.BUS.addListener(Priority.HIGHEST, event -> {
+				if (RegressionTest.cancelNextDeath && event.getEntity() instanceof ServerPlayer player) {
+					player.setHealth(1.0F);
+					return true;
+				}
+				return false;
+			});
+		}
     }
 }
