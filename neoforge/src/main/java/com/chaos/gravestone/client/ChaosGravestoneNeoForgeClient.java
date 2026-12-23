@@ -3,6 +3,9 @@ package com.chaos.gravestone.client;
 import com.chaos.gravestone.ModBlocks;
 import com.chaos.gravestone.ModParticles;
 
+import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
+import net.neoforged.bus.api.EventPriority;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.client.Minecraft;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
@@ -25,6 +28,13 @@ public final class ChaosGravestoneNeoForgeClient {
 
 		if (SelfTest.enabled()) {
 			NeoForge.EVENT_BUS.addListener((ClientTickEvent.Post event) -> SelfTest.tick(Minecraft.getInstance()));
+			// Simula un mod de revivir: cancela la muerte antes que nadie y deja al jugador con vida.
+			NeoForge.EVENT_BUS.addListener(EventPriority.HIGHEST, false, LivingDeathEvent.class, event -> {
+				if (RegressionTest.cancelNextDeath && event.getEntity() instanceof ServerPlayer player) {
+					player.setHealth(1.0F);
+					event.setCanceled(true);
+				}
+			});
 		}
 	}
 }
