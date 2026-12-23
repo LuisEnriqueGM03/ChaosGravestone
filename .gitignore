@@ -39,3 +39,6 @@ replay_*.log
 *.hprof
 *.jfr
 run-*/
+
+# JAR preparados para CurseForge
+curseforge-*/
