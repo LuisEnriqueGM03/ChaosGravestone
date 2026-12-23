@@ -34,15 +34,15 @@ repositories {
 
 dependencies {
 	// Compatibilidad opcional: solo para compilar, el mod no los exige (ids de versión de Modrinth).
-	compileOnly("maven.modrinth:trinkets-updated:lVR1OKgV") { transitive = false }
-	compileOnly("maven.modrinth:travelersbackpack:3Paj7hsT") { transitive = false }
+	compileOnly("maven.modrinth:trinkets-updated:vL6jFN3i") { transitive = false }
+	compileOnly("maven.modrinth:travelersbackpack:naCavxN5") { transitive = false }
 	// Para probarlos en desarrollo: -Pcompat=trinkets,backpack
 	def compat = ((project.findProperty('compat') ?: '') as String).split(',') as List
 	if ('trinkets' in compat) {
-		runtimeOnly("maven.modrinth:trinkets-updated:lVR1OKgV") { transitive = false }
+		runtimeOnly("maven.modrinth:trinkets-updated:vL6jFN3i") { transitive = false }
 	}
 	if ('backpack' in compat) {
-		runtimeOnly("maven.modrinth:travelersbackpack:3Paj7hsT") { transitive = false }
-		runtimeOnly("maven.modrinth:forge-config-api-port:JpKvrr9J") { transitive = false }
+		runtimeOnly("maven.modrinth:travelersbackpack:naCavxN5") { transitive = false }
+		runtimeOnly("maven.modrinth:forge-config-api-port:m3XFVcWH") { transitive = false }
 	}
 }

@@ -43,7 +43,7 @@ public class ChaosGravestoneForge {
         net.minecraftforge.event.level.BlockEvent.BreakEvent.BUS.addListener(event ->
             event.getLevel().getBlockEntity(event.getPos()) instanceof com.chaos.gravestone.block.GravestoneBlockEntity grave
                 && !grave.isDecorative() && !grave.isOwner(event.getPlayer()));
-        if (FMLEnvironment.dist == Dist.CLIENT) ChaosGravestoneForgeClient.init();
+        if (FMLEnvironment.dist == Dist.CLIENT) ChaosGravestoneForgeClient.init(context.getModBusGroup());
     }
 
 	/** Se dispara una vez por registro; cada llamada solo actúa sobre el suyo. */

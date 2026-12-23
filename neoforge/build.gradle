@@ -27,18 +27,18 @@ repositories {
 
 dependencies {
 	// Compatibilidad opcional: solo para compilar, el mod no los exige (ids de versión de Modrinth).
-	compileOnly("maven.modrinth:curios:bSnCUKKF") { transitive = false }
-	compileOnly("maven.modrinth:trinkets-updated:lVR1OKgV") { transitive = false }
-	compileOnly("maven.modrinth:travelersbackpack:DUXGd7ls") { transitive = false }
+	compileOnly("maven.modrinth:curios:kSx3HRFK") { transitive = false }
+	compileOnly("maven.modrinth:trinkets-updated:vL6jFN3i") { transitive = false }
+	compileOnly("maven.modrinth:travelersbackpack:eyC3Q5VS") { transitive = false }
 	// Para probarlos en desarrollo: -Pcompat=curios,trinkets,backpack
 	def compat = ((project.findProperty('compat') ?: '') as String).split(',') as List
 	if ('curios' in compat) {
-		runtimeOnly("maven.modrinth:curios:bSnCUKKF") { transitive = false }
+		runtimeOnly("maven.modrinth:curios:kSx3HRFK") { transitive = false }
 	}
 	if ('trinkets' in compat) {
-		runtimeOnly("maven.modrinth:trinkets-updated:lVR1OKgV") { transitive = false }
+		runtimeOnly("maven.modrinth:trinkets-updated:vL6jFN3i") { transitive = false }
 	}
 	if ('backpack' in compat) {
-		runtimeOnly("maven.modrinth:travelersbackpack:DUXGd7ls") { transitive = false }
+		runtimeOnly("maven.modrinth:travelersbackpack:eyC3Q5VS") { transitive = false }
 	}
 }

@@ -13,7 +13,7 @@ config="${mod_id}.mixins.json"
 [[dependencies.${mod_id}]]
 modId="neoforge"
 type="required"
-versionRange="[26.3.0.76,26.4)"
+versionRange="[26.4.0.25-beta,26.4.1)"
 ordering="NONE"
 side="BOTH"
 [[dependencies.${mod_id}]]

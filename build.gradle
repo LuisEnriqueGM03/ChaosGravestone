@@ -1,5 +1,5 @@
 plugins {
     id 'net.fabricmc.fabric-loom' version "${loom_version}" apply false
     id 'net.neoforged.moddev' version "${moddev_version}" apply false
-    id 'net.minecraftforge.gradle' version '7.0.34' apply false
+    id 'net.minecraftforge.gradle' version '7.0.42' apply false
 }

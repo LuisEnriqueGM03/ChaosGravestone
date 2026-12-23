@@ -6,7 +6,7 @@ minecraft {
     runs {
         configureEach {
             workingDir = layout.projectDirectory.dir("run-${minecraft_version}")
-            args '--mixin.config', "${mod_id}.mixins.json"
+            args '--mixin.config', "${mod_id}.mixins.json", '--mixin.config', "${mod_id}.forge.mixins.json"
         }
         register('client') {
             if (project.hasProperty('selftest')) systemProperty 'chaosgravestone.selftest', 'true'
@@ -22,8 +22,8 @@ repositories {
     mavenCentral()
 }
 dependencies { implementation minecraft.dependency("net.minecraftforge:forge:${minecraft_version}-${forge_version}") }
-jar { manifest { attributes('MixinConfigs': "${mod_id}.mixins.json") } }
-// Forge 66 bundles Mixin 0.8.7, whose compatibility enum ends before JAVA_25.
+jar { manifest { attributes('MixinConfigs': "${mod_id}.mixins.json,${mod_id}.forge.mixins.json") } }
+// Forge 67 bundles Mixin 0.8.7, whose compatibility enum ends before JAVA_25.
 // The mixins use Java 21 features; the mod and Minecraft still run with Java 25.
 processResources {
     inputs.property('mixinCompatibilityLevel', 'JAVA_21')
@@ -47,10 +47,10 @@ repositories {
 
 dependencies {
 	// Compatibilidad opcional: solo para compilar, el mod no los exige (ids de versión de Modrinth).
-	compileOnly("maven.modrinth:ohmega:Zo8ZzKM2") { transitive = false }
+	compileOnly("maven.modrinth:ohmega:e0xQipEi") { transitive = false }
 	// Para probarlos en desarrollo: -Pcompat=ohmega
 	def compat = ((project.findProperty('compat') ?: '') as String).split(',') as List
 	if ('ohmega' in compat) {
-		runtimeOnly("maven.modrinth:ohmega:Zo8ZzKM2") { transitive = false }
+		runtimeOnly("maven.modrinth:ohmega:e0xQipEi") { transitive = false }
 	}
 }

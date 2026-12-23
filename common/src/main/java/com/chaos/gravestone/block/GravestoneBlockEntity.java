@@ -15,7 +15,6 @@ import com.chaos.gravestone.storage.SlotProvider;
 import com.chaos.gravestone.storage.StoredEntry;
 
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.Tag;
@@ -213,7 +212,7 @@ public class GravestoneBlockEntity extends BlockEntity {
         itemCount = input.getIntOr("itemCount", entries.size());
     }
     @Override
-    public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
+    public CompoundTag getUpdateTag(net.minecraft.core.HolderGetter.Provider registries) {
         var output = net.minecraft.world.level.storage.TagValueOutput.createWithContext(net.minecraft.util.ProblemReporter.DISCARDING, registries);
         saveDisplay(output);
         return output.buildResult();
