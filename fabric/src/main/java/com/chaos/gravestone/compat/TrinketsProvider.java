@@ -1,6 +1,5 @@
 package com.chaos.gravestone.compat;
 
-import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
@@ -29,8 +28,7 @@ public final class TrinketsProvider implements SlotProvider {
 	}
 
 	@Override
-	public List<StoredEntry> capture(ServerPlayer player) {
-		List<StoredEntry> out = new ArrayList<>();
+	public void capture(ServerPlayer player, List<StoredEntry> out) {
 		TrinketsApi.getTrinketComponent(player).ifPresent(component -> {
 			for (Map.Entry<String, Map<String, TrinketInventory>> group : component.getInventory().entrySet()) {
 				for (Map.Entry<String, TrinketInventory> slot : group.getValue().entrySet()) {
@@ -58,7 +56,6 @@ public final class TrinketsProvider implements SlotProvider {
 				}
 			}
 		});
-		return out;
 	}
 
 	/** Igual que Trinkets al morir: regla del objeto, callback, regla de la ranura y, por defecto, maldición. */

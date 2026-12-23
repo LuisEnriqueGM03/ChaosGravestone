@@ -1,6 +1,5 @@
 package com.chaos.gravestone.compat;
 
-import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Predicate;
 
@@ -41,11 +40,10 @@ public final class CuriosProvider implements SlotProvider {
 	}
 
 	@Override
-	public List<StoredEntry> capture(ServerPlayer player) {
-		List<StoredEntry> out = new ArrayList<>();
+	public void capture(ServerPlayer player, List<StoredEntry> out) {
 		ICuriosItemHandler handler = CuriosApi.getCuriosInventory(player).orElse(null);
 		if (handler == null) {
-			return out;
+			return;
 		}
 		DamageSource source = player.getLastDamageSource() != null
 				? player.getLastDamageSource() : player.damageSources().generic();
@@ -55,7 +53,6 @@ public final class CuriosProvider implements SlotProvider {
 			capture(player, source, overrides, stacks, stacks.getStacks(), false, out);
 			capture(player, source, overrides, stacks, stacks.getCosmeticStacks(), true, out);
 		}
-		return out;
 	}
 
 	private static void capture(ServerPlayer player, DamageSource source,

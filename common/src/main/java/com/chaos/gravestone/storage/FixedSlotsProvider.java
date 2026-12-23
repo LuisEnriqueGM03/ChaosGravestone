@@ -1,6 +1,5 @@
 package com.chaos.gravestone.storage;
 
-import java.util.ArrayList;
 import java.util.List;
 
 import com.chaos.gravestone.GravestoneCompass;
@@ -44,19 +43,19 @@ public abstract class FixedSlotsProvider implements SlotProvider {
 	}
 
 	@Override
-	public List<StoredEntry> capture(ServerPlayer player) {
-		List<StoredEntry> out = new ArrayList<>();
+	public void capture(ServerPlayer player, List<StoredEntry> out) {
 		if (keepsOnDeath(player)) {
-			return out;
+			return;
 		}
 		for (int i = 0; i < size(player); i++) {
 			ItemStack stack = get(player, i);
 			if (stack.isEmpty()) {
 				continue;
 			}
+			boolean vanishes = EnchantmentHelper.has(stack, EnchantmentEffectComponents.PREVENT_EQUIPMENT_DROP);
 			set(player, i, ItemStack.EMPTY);
 			// Maldición de desaparición: se pierde, igual que en vanilla.
-			if (EnchantmentHelper.has(stack, EnchantmentEffectComponents.PREVENT_EQUIPMENT_DROP)) {
+			if (vanishes) {
 				continue;
 			}
 			// Una brújula de lápida vuelve al reaparecer, como en el inventario normal.
@@ -66,7 +65,6 @@ public abstract class FixedSlotsProvider implements SlotProvider {
 			}
 			out.add(new StoredEntry(id(), "slot#" + i, stack));
 		}
-		return out;
 	}
 
 	@Override

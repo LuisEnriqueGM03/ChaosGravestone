@@ -1,6 +1,5 @@
 package com.chaos.gravestone.compat;
 
-import java.util.ArrayList;
 import java.util.List;
 
 import org.jetbrains.annotations.Nullable;
@@ -37,11 +36,10 @@ public final class AccessoriesProvider implements SlotProvider {
 	}
 
 	@Override
-	public List<StoredEntry> capture(ServerPlayer player) {
-		List<StoredEntry> out = new ArrayList<>();
+	public void capture(ServerPlayer player, List<StoredEntry> out) {
 		AccessoriesCapability capability = AccessoriesCapability.get(player);
 		if (capability == null) {
-			return out;
+			return;
 		}
 		DamageSource source = player.getLastDamageSource() != null
 				? player.getLastDamageSource() : player.damageSources().generic();
@@ -49,7 +47,6 @@ public final class AccessoriesProvider implements SlotProvider {
 			capture(player, source, container, container.getAccessories(), "", out);
 			capture(player, source, container, container.getCosmeticAccessories(), COSMETIC, out);
 		}
-		return out;
 	}
 
 	private static void capture(ServerPlayer player, DamageSource source, AccessoriesContainer container,
