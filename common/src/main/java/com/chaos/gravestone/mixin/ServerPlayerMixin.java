@@ -13,8 +13,14 @@ import net.minecraft.world.damagesource.DamageSource;
 @Mixin(ServerPlayer.class)
 public abstract class ServerPlayerMixin {
 
+	/**
+	 * Fabric: aquí se crea la lápida (los mods que evitan la muerte ya actuaron antes, en
+	 * ALLOW_DEATH). NeoForge y Forge la crean en LivingDeathEvent para respetar a quien la cancele.
+	 */
 	@Inject(method = "die", at = @At("HEAD"))
 	private void chaosgravestone$onDie(DamageSource source, CallbackInfo ci) {
-		GravestoneManager.onPlayerDeath((ServerPlayer) (Object) this);
+		if (!GravestoneManager.loaderHandlesDeath) {
+			GravestoneManager.onPlayerDeath((ServerPlayer) (Object) this);
+		}
 	}
 }

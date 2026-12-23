@@ -24,9 +24,16 @@ public final class GravestoneManager {
 
 	private static final int SEARCH_RADIUS = 4;
 
+	/**
+	 * {@code true} en NeoForge y Forge: allí la lápida se crea en LivingDeathEvent (prioridad mínima,
+	 * solo si nadie la canceló) y no en ServerPlayerMixin, para no vaciar el inventario de un jugador
+	 * que otro mod salva de morir.
+	 */
+	public static boolean loaderHandlesDeath = false;
+
 	private GravestoneManager() {}
 
-	/** Llamado al inicio de {@code ServerPlayer#die}, antes de que se suelte ningún objeto. */
+	/** Llamado al inicio de la muerte (mixin o evento del cargador), antes de que se suelte ningún objeto. */
 	public static void onPlayerDeath(ServerPlayer player) {
 		ServerLevel level = player.level();
 		if (player.isSpectator() || level.getGameRules().get(GameRules.KEEP_INVENTORY)) {
@@ -63,7 +70,7 @@ public final class GravestoneManager {
 		}
 	}
 
-	/** Hueco más cercano al punto de muerte: reemplazable y sin lava. */
+	/** Hueco más cercano al punto de muerte: reemplazable y sin lava; si no hay, ver {@link #findSpotInLava}. */
 	@Nullable
 	private static BlockPos findSpot(ServerLevel level, BlockPos origin) {
 		int minY = level.getMinY() + 1;
@@ -90,6 +97,26 @@ public final class GravestoneManager {
 				}
 			}
 		}
-		return best;
+		return best != null ? best : findSpotInLava(level, start, maxY);
+	}
+
+	/**
+	 * Hundido en lava: los objetos sueltos arderían, así que la lápida va a la superficie de la lava
+	 * o, si está tapada, dentro de la propia lava. {@code null} si no se murió en lava.
+	 */
+	@Nullable
+	private static BlockPos findSpotInLava(ServerLevel level, BlockPos start, int maxY) {
+		if (!level.getFluidState(start).is(FluidTags.LAVA)) {
+			return null;
+		}
+		BlockPos.MutableBlockPos pos = start.mutable();
+		while (pos.getY() < maxY && level.getFluidState(pos).is(FluidTags.LAVA)) {
+			pos.move(0, 1, 0);
+		}
+		BlockState top = level.getBlockState(pos);
+		if (top.canBeReplaced() && !top.getFluidState().is(FluidTags.LAVA)) {
+			return pos.immutable();
+		}
+		return level.getBlockState(start).canBeReplaced() ? start : null;
 	}
 }
