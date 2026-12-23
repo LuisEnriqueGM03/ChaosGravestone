@@ -121,6 +121,8 @@ public final class RegressionTest {
 			fill(level, spot, covered);
 			prepare(p, spot);
 			p.getInventory().setItem(0, new ItemStack(Items.DIAMOND));
+			// La piscina rompe plantas del terreno: no son objetos del jugador.
+			clearItems(level, spot);
 			grave = die(p, spot);
 			String name = covered ? "lava tapada" : "lava abierta";
 			check(name + ": hay lápida con el objeto", grave != null && grave.getItemCount() == 1);
