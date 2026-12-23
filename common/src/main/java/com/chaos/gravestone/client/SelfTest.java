@@ -76,7 +76,14 @@ public final class SelfTest {
 	public static Consumer<CreativeModeInventoryScreen> tabSelector;
 
 	/** Al final de cada tick del cliente (evento de cada cargador). */
+	private static boolean openingWorld;
+
 	public static void tick(Minecraft mc) {
+		// Forge: con --quickPlaySingleplayer el mundo se abre antes de que arranque su bus y se pierden eventos.
+		if (!openingWorld && mc.screen instanceof net.minecraft.client.gui.screens.TitleScreen) {
+			openingWorld = true;
+			mc.createWorldOpenFlows().openWorld("selftest", () -> {});
+		}
 		if (mc.player == null || mc.level == null || mc.getSingleplayerServer() == null) {
 			return;
 		}

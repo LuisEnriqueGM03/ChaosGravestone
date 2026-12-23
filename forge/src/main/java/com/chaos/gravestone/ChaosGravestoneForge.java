@@ -1,5 +1,7 @@
 package com.chaos.gravestone;
 
+import com.chaos.gravestone.compat.CuriosProvider;
+import com.chaos.gravestone.compat.OhmegaProvider;
 import com.chaos.gravestone.client.ChaosGravestoneForgeClient;
 import com.chaos.gravestone.compat.CosmeticArmorProvider;
 import com.chaos.gravestone.compat.TravelersBackpackProvider;
@@ -27,7 +29,13 @@ public class ChaosGravestoneForge {
 	public ChaosGravestoneForge(FMLJavaModLoadingContext context) {
 		IEventBus modBus = context.getModEventBus();
 		ChaosGravestone.init();
-		// Mods de ranuras (opcionales): cada clase solo se carga si su mod está. Curios no existe en Forge 1.21.1.
+		// Mods de ranuras (opcionales): cada clase solo se carga si su mod está. Curios es el port no oficial.
+		if (ModList.get().isLoaded("curios")) {
+			ProviderRegistry.register(new CuriosProvider());
+		}
+		if (ModList.get().isLoaded("ohmega")) {
+			ProviderRegistry.register(new OhmegaProvider());
+		}
 		if (ModList.get().isLoaded("travelersbackpack")) {
 			ProviderRegistry.register(new TravelersBackpackProvider());
 		}
